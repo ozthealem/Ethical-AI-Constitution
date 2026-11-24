@@ -4,9 +4,9 @@ authors:
   - family-names: "Altunoglu"
     given-names: "O. S."
 title: "Ethical AI Constitution: A Framework for Human Sovereignty"
-version: 3.1.0
+version: 4.0.0
 doi: 10.5281/zenodo.18685627
-date-released: 2026-11-17
+date-released: 2026-12-02
 url: "https://github.com/ozthealem/Ethical-AI-Constitution"
 repository-code: "https://github.com/ozthealem/Ethical-AI-Constitution"
 keywords:
@@ -19,4 +19,6 @@ keywords:
   - workflow governance
   - BaiB
   - cognitive sovereignty
-license: CC0-1.0
+license:
+  - CC0-1.0
+  - CC-BY-4.0

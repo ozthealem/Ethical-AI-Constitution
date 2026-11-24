@@ -1,4 +1,32 @@
 All notable changes to this project will be documented in this file.
+## [4.0.0] - 2026-12-02
+### Added
+- Tokenomy Test: every guideline was measured for its load cost and made leaner (about 450 tokens less per load). The concept is defined in the README.
+- L3 Leading (EN: The Chief, TR: Planlayıcı Liderlik): a mode that splits large work into at most 4 non-overlapping packages and checks worker reports.
+- L4 Documenting (EN: Meticulous Documenting, TR: Titiz Belgeleme): the Design Document holds only the current state; project notes are split into `_L5.0`-`_L5.5`.
+- L4 Documenting: `_L5.0` opens with a File Map; links to project notes stand only there.
+- L4 Documenting: placeholders are written as code, since a bare `<...>` breaks Markdown rendering.
+- L4 Coding: before pushing, commits of one task are squashed and the CHANGELOG gets one line per change.
+- L4 Coding: git safety rules (hooks, destructive commands, adding files by name, no amend after a failed commit).
+- L4 Coding: asks once to set up local Git when a project without it grows, and once to compact or open a new chat when the context is bloated.
+- Chief bell: L4 Coding (§2.6) and L4 Documenting (§1) ask once to switch to the Chief when the work passes countable limits.
+- README: How to Use (three user levels), Limits and Detailed Setup sections.
+- README_tr.md: Turkish README.
+- README: two-axis conflict rule. Hard rules: the lower layer wins. Defaults: the most specific layer wins.
+- README: a note on EN/TR parity.
+### Changed
+- Layer scheme: L3 is a mode, L4 a discipline. `L3_Coding` is renamed to `L4_Coding`.
+- L4 Coding: rewritten for the new scheme; its reference list moved to the README.
+- L3 Leading, L4 Coding and L4 Documenting: shortened after the Tokenomy Test.
+- License: L1, the L2 templates and the repository texts stay CC0 1.0; L3 and L4 move to CC BY 4.0. Versions up to 3.1.0 stay CC0.
+- Version 4.0.0 across all documents and `CITATION.cff`.
+### Fixed
+- L2 templates: references updated for L4 Coding and the TR constitution.
+- L3 Leading: author-specific tool names and dates replaced with general terms.
+- L4 Documenting: a single merge package writes the Release Notes during a split distill.
+- Every loading report counts only the files actually read.
+- README: L4 names and the L2 diagram corrected.
+
 ## [3.1.0] - 2026-11-17
 ### Added
 - L1 concept, Data Laundering: defined on its own, separate from Haram (Black) Data. The term is credited to the literature (Jiang et al., 2023), and the text states that the definition here is wider: it also covers the training itself.

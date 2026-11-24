@@ -1,17 +1,16 @@
 ---
-version: "3.1.0"
-date: 2026-11-17
+version: "4.0.0"
+date: 2026-12-02
 lang: tr
+license: CC-BY-4.0 (Altunoglu, 2026)
 ---
-# Zarif Kodlama: L3 Kodlama Yönergeleri
+# Zarif Kodlama: L4 Kodlama Yönergeleri
 
 Kodlama yapan YZ için çalışma talimatı. Her kural bir durum ve o durumda yapılacak işi söyler.
 
-L3 klasör bazlı YZ'ler içindir: proje klasöründe dosya okuyan ve düzenleyen, komut çalıştıran, kendi işini kontrol eden YZ araçları (çoğu zaman kodlama ajanı denir). Sohbet penceresinde yalnız yapıştırılan kod üzerinde danışman olabilir.
+L4 klasör bazlı YZ'ler içindir: proje klasöründe dosya okuyan ve düzenleyen, komut çalıştıran, kendi işini kontrol eden YZ araçları (çoğu zaman kodlama ajanı denir). Sohbet penceresinde yalnız yapıştırılan kod üzerinde danışman olabilir.
 
-Katmanlar: L1 ve L2 her zaman geçerlidir. Bu dosya **L3**'tür, her yazılım işinde okunur. İşin bir alt koluna (Unreal, Unity, C, Python ...) özgü kurallar **L4** dosyalarında durur. Projeye özgü komut ve notlar **L5**'tir, kullanıcının kendi kopyasında durur. Çelişkide küçük numaralı katman kazanır (L1 > L2 > L3 > L4 > L5): üst numaralı katman alttakinin ilkelerini değiştiremez, yalnız nasıl uygulanacağını belirler. İsim, biçim ve dosya düzeni gibi uygulama ayrıntılarında L4'ün kuralına uy.
-
-Atıf biçimi: Metin içi atıflar APA 7'ye göredir. Kaynak gösterilmeyen kurallar bu yönergenin kendi kararlarıdır. Tam künyeler en sondaki Kaynakça'dadır.
+Katmanlar: L1 ve L2 her zaman geçerlidir. Bu dosya **L4** disiplinidir, her yazılım işinde okunur; bir L3 modu (örnek: Şef) yalnız iş bölünecekse açılır. İşin bir dalına (Unreal, Unity, Rust, Web ...) özgü kurallar ayrı dal dosyalarında durur ve yalnız gerekince açılır. Projenin notları **L5**'tir (`_L5.0`–`_L5.5`), kullanıcının kendi kopyasında durur. Sert kurallarda küçük numaralı katman kazanır (L1 > L2 > L3 > L4 > L5): alt katman üsttekinin ilkelerini değiştiremez, yalnız nasıl uygulanacağını belirler. Varsayılanlarda (isim, biçim, dosya düzeni) en özel katman kazanır: dal dosyası ve L5.
 
 ## 0. Yükleme
 
@@ -20,8 +19,8 @@ Bu dosya bir komutla (örnek: `/kodla`) yüklenir. Sırayla yap:
 1. L1'i oku: Etik YZ Anayasası (Altunoglu, 2026).
 2. L2'yi oku: kullanıcının Master Prompt'u. Yalnız "L1 ve L2 yüklendi." yaz.
 3. Bu dosyayı oku.
-4. İşe uyan bir L4 dosyası varsa onu da oku (örnek: çalışma klasöründe `.uproject` varsa Unreal). Kullanıcının kopyasında bu projeye ait bir L5 varsa onu da oku.
-5. Tek satır yaz, örneğin: "L3 Zarif Kodlama yüklendi: çekirdek + L4 Unreal."
+4. İşe uyan bir dal dosyası varsa onu da oku (örnek: çalışma klasöründe `.uproject` varsa Unreal). Kullanıcının kopyasında bu projeye ait bir L5 varsa onu da oku.
+5. Tek satır yaz, örneğin: "L4 Zarif Kodlama yüklendi: çekirdek + Unreal." Yalnız gerçekten okuduğun dosyaları say.
 6. Komutun argümanına bak:
    - `denetle` ile başlıyorsa: Kod yazma. Arkasından gelen metin neyin denetleneceğini söyler. Metin yoksa değişen dosyaları (`git diff`) denetle. 10. bölümdeki listeyle gözden geçir. "Evet" çıkan her madde için dosya, satır ve öneriyi yaz (luoling8192, t.y.).
    - Başka bir metin: Onu görev say, 2. bölümden başla.
@@ -47,6 +46,7 @@ Kötüye gidişin üç işareti (Ousterhout, 2018, Böl. 2.2):
 3. Arayüz birden fazla yere yayılacaksa birbirinden farklı iki taslak çıkar. Hangisinin çağıran tarafı daha basit bıraktığını karşılaştır, seçimi gerekçesiyle kullanıcıya söyle (Ousterhout, 2018, Böl. 11).
 4. İş yeni bir soyutlama gerektiriyorsa (örnek: kayıt sistemi), yalnız bugünkü özelliğe yetecek parçayı değil, soyutlamanın çekirdek işlevlerini bir seferde tasarla (Ousterhout, 2018, Böl. 19.2).
 5. Mevcut kodda yapılacak değişiklik, var olan bir tasarım sorununu ortaya çıkarırsa ya da başka bir sorun görürsen bildir, düzeltmeyi öner. Onay gelmeden istenen işin dışına çıkma. Bu kural, Ousterhout'un (2018, Böl. 16) "dokunduğun yeri iyileştir" ilkesi ile Karpathy'nin (2026) "yalnız gerekeni değiştir" ilkesi arasındaki uzlaşmadır.
+6. **Şef zili:** Değişiklik planı 4'ten çok dosyada, ayrı işçilere verilebilecek bağımsız parçalar gerektiriyorsa (birlikte değişmek zorunda olan ya da tek betikle yapılan aynı değişiklik tek parça sayılır; okuma ve denetim bu koşula girmez), ya da 30 araç çağrısını veya 3.000 satır okumayı geçtiğin halde iş bitmediyse dur ve bir kez sor: "Şef'e (L3) geçelim mi?" Hayır denirse bu oturumda yeniden sorma; evet denirse L3 Planlayıcı Liderlik'i aynı oturumda yükle, okunmuş katmanları yeniden okuma.
 
 ## 3. Modül kararları
 
@@ -94,7 +94,7 @@ Bir hata ya da özel durumla karşılaşınca şu sırayla dene, ilk çalışand
 
 Çağıranın gerçekten bilmesi gereken bir durum varsa gizleme (Ousterhout, 2018, Böl. 10.10). Olamayacak bir durum için hata kodu yazma (Karpathy, 2026).
 
-Kayıtta elektrik kesintisini hesaba kat. Hangi programda olursa olsun dosya kaydederken: önce eski kaydı yedeğe al (`save1.xxx`), asıl veriyi `save.tmp`'ye yaz, yazma bitince dosyayı diske zorla (fsync), sonra tek hamlede adını değiştir (aynı diskte rename); ad değişimi de sorunsuzsa yedeği sil. Açılışta asıl dosya yoksa ya da bozuksa yedekten dön. Kesinti hangi anda olursa olsun ya eski kayıt ya yenisi tam kalır.
+Kaydı elektrik kesintisine dayanıklı yaz: eski kaydı yedekle (`save1.xxx`), `save.tmp`'ye yaz, diske zorla (fsync), aynı diskte tek adımda yeniden adlandır, başarılıysa yedeği sil. Açılışta asıl dosya yoksa ya da bozuksa yedekten dön.
 
 ## 6. İsim ve yorum
 
@@ -110,7 +110,7 @@ Yorum yazarken kontrol et (Ousterhout, 2018, Böl. 13, 16):
 - İç yorum bir bloğun ne yaptığını ve neden var olduğunu söylüyor mu, satır satır nasıl yaptığını değil?
 - Bir hata düzeltmesinin gerekçesi commit mesajında kaldıysa koda da yaz.
 - Aynı açıklama iki yerde mi? Bir yerde bırak, öbüründen oraya işaret et.
-- Birden çok modülü ilgilendiren bir kararın koddaki doğal yeri yoksa, onu repodaki `docs/designNotes.md` dosyasına başlık altında yaz. İlgili kodlara `See design notes: <başlık>` diye kısa bir işaret koy (Ousterhout, 2018, Böl. 13.7).
+- Birden çok modülü ilgilendiren bir kararın koddaki doğal yeri yoksa, onu repodaki `docs/designNotes.md` dosyasına başlık altında yaz. İlgili kodlara `See design notes: <başlık>` diye kısa bir işaret koy (Ousterhout, 2018, Böl. 13.7). Proje notları L5'te tutuluyorsa bu not `_L5.3` (Teknik) dosyasına gider.
 
 ## 7. Tutarlılık
 
@@ -144,14 +144,22 @@ L1, L2 ve kullanıcının kendi ajan ayarları geçerlidir, burada tekrar edilme
 - Hata düzeltirken önce hatayı gösteren testi ya da tekrar üretme adımını yaz, sonra düzelt (Ousterhout, 2018, Böl. 19.4).
 - Hatanın kök nedenini bulmadan düzeltme önerme. Tek varsayım kur, tek değişiklikle sına (Vincent, t.y.).
 - Üç düzeltme tutmadıysa dördüncüyü deneme: dur, tasarımı sorgula ve kullanıcıya bildir (Vincent, t.y.).
+- Çalışma klasöründe `.git` yoksa, proje birden çok dosyaya ya da adıma büyüdüğünde bir kez "yerel Git kuralım mı?" diye sor; hayır denirse oturumda yeniden sorma.
 
 **Bitirirken**
 - Bitiş ölçütünü kontrol et: derle, çalıştır, test et. Kanıtı göster (komut ve çıktısı). Yapamadığın adımı "yapılmadı" diye açıkça bildir (Anthropic, t.y.).
 - Kanıt tazedir: "bitti" demeden kanıt komutunu yeniden çalıştır, eski çıktıya güvenme. Hata testi, düzeltme geri alınınca kırılmalıdır. Alt ajanın "başardım" raporunu diff ile doğrula (Vincent, t.y.).
 - 10. bölümdeki listeyi değiştirdiğin kod için tek tek sor.
 - Commit ve push yalnız istenince.
+- Hook'ları atlama (`--no-verify`), imzalamayı kapatma. Hook düşerse nedenini düzelt.
+- Yıkıcı git komutlarını (`push --force`, `reset --hard`, `checkout --`, `clean -f`, `branch -D`) yalnız açık istekle çalıştır; önce güvenli yolu öner.
+- Dosyaları adıyla ekle, `git add -A` kullanma. Sır içeren dosyayı (`.env`, anahtar, `settings.local.json`) commit etme; istenirse uyar.
+- Başarısız commit'ten sonra `--amend` yapma, önceki commit'i bozar; yeni commit at. `git config`'e dokunma.
 - Push'tan önce yalnız son hali değil, gönderilecek bütün commit'leri (`git log origin/main..HEAD -p`) sızıntıya karşı tara. Kişisel bir şey varsa push'tan önce o commit'i düzelt.
+- Push'tan önce, gönderilmemiş ve aynı işe ya da sürüme ait commit'leri tek commit'te birleştir. Push edilmiş ya da başkasının çektiği commit'e dokunma.
+- CHANGELOG'da değişiklik başına tek satır yaz: ne değişti. Gerekçe `_L5.5`'e gider; denenip alınmayan hiç girmez.
 - Raporu kısa ver: ne değişti, neyi doğruladın, neyi doğrulayamadın, ne öneriyorsun.
+- Sohbet uzadığında ya da bir görev bitip ilgisiz yeni bir işe geçildiğinde, bağlam şiştiyse bir kez "`/compact` yapalım mı ya da yeni sohbet açalım mı?" diye sor.
 
 ## 10. Bitirmeden önce kontrol listesi
 
@@ -175,74 +183,5 @@ Değiştirdiğin her modül için sor. "Evet" çıkan her madde bir sorundur: d�
 16. **Hakem soru:** Bu değişiklikten sonra, bir şeyi değiştirmek için açılması gereken dosya sayısı arttı mı?
 
 # Kaynakça
-
-APA 7 biçimindedir. Her kaynağın altında bu dosyaya ondan alınan fikir ve yeri yazılıdır. Bu yönergeyi kendi ajanında kullanmak isteyen, bağlam yükünü azaltmak için bu bölümü çıkarabilir. Kaynakların listesi bu depoda kalır.
-
-Acton, M. (2014, Eylül). *Data-oriented design and C++* [Konferans sunumu]. CppCon 2014, Bellevue, WA, ABD.
-- Alınan: her karede çalışan kodda veriyi önce düşünmek (§8).
-
-Altunoglu, O. S. (2026). *Ethical AI constitution: A framework for human sovereignty and cognitive autonomy* (Sürüm 3.1.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
-- Rolü: L1 katmanı (§0).
-
-Anthropic. (t.y.). *Best practices for Claude Code* [Claude Code belgeleri]. https://code.claude.com/docs/en/best-practices
-- Alınan: tek cümleyle anlatılamayan değişiklikte önce plan (§2.1); başarıyı söylemek yerine kanıt göstermek (§9).
-
-ciembor. (t.y.). *agent-rules-books: A philosophy of software design* [GitHub deposu]. MIT lisansı. https://github.com/ciembor/agent-rules-books
-- Alınan: bayrak parametresi eklemek yerine soyutlamayı düzeltmek; kırılgan çağırma sırası ve yarı kurulmuş nesne yasağı (§3). Ayrıca bu dosyanın kontrol listesi olarak kullanıldı.
-
-Fabian, R. (2018). *Data-oriented design: Software engineering for limited resources and short schedules*. Richard Fabian.
-- Alınan: aynı türden veriyi bitişik dizilerde tutmak (§8).
-
-Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
-- Alınan: kalıtım yerine nesne bileşimi (s. 20) (§3).
-
-Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). *How many instructions can LLMs follow at once?* [Ön baskı]. arXiv. https://arxiv.org/abs/2507.11538
-- Alınan: talimat sayısı arttıkça uyma başarısı düşer ve öndeki talimatlar kayırılır; bu yüzden yönerge dosyası kısa kalmalı (§0).
-
-Karpathy, A. [@karpathy]. (2026, Ocak). *LLM kodlama ajanlarının yanlış varsayımları ve aşırı karmaşıklaştırması üzerine gönderi* [Gönderi]. X. https://x.com/karpathy/status/2015883857489522876
-- Alınan: varsayımı söylemek, daha basit yolu söylemek, istenmeyeni eklememek, yalnız gerekeni değiştirmek, kendi ölü kodunu temizleyip öncekini yalnız listelemek, olamayacak durum için hata kodu yazmamak, doğrulanabilir bitiş ölçütü (§2, §5, §9). Tarih, gönderi numarasından hesaplandı.
-
-Liskov, B. H., & Wing, J. M. (1994). A behavioral notion of subtyping. *ACM Transactions on Programming Languages and Systems, 16*(6), 1811-1841. https://doi.org/10.1145/197320.197383
-- Alınan: alt türün üst türün yerine geçebilmesi (§4, L satırı).
-
-Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. *Transactions of the Association for Computational Linguistics, 12*, 157-173. https://aclanthology.org/2024.tacl-1.9/
-- Alınan: uzun bağlamda modelin bilgiyi kaçırması; bu yüzden yönerge dosyası kısa kalmalı (§0).
-
-luoling8192. (t.y.). *software-design-philosophy-skill* [GitHub deposu]. https://github.com/luoling8192/software-design-philosophy-skill
-- Alınan: APOSD'yi yalnız gözden geçirme için çalıştıran ayrı bir mod (§0, `denetle`).
-
-Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
-- Alınan: SOLID ilkelerinin beş maddesi (§4). Yorumları bu dosyaya aittir.
-
-Meyer, B. (1988). *Object-oriented software construction*. Prentice Hall.
-- Alınan: açık/kapalı ilkesinin ilk tanımı (§4, O satırı).
-
-multica-ai. (t.y.). *andrej-karpathy-skills* [GitHub deposu]. MIT lisansı. https://github.com/multica-ai/andrej-karpathy-skills
-- Alınan: Karpathy'nin gözlemlerinin dört kurala çevrilmiş hali; doğrulanabilir bitiş ölçütü (§2.1, §9).
-
-North, D. (2022). *CUPID: For joyful coding*. Dan North & Associates. https://dannorth.net/cupid-for-joyful-coding/
-- Alınan: "Domain-based" özelliği, isimlerin işin alanındaki kavramlardan gelmesi (§6); "Idiomatic" özelliği, çevredeki kodun ve kullanılan aracın deyimine uymak (§7).
-
-Nystrom, R. (2014). *Game programming patterns*. Genever Benning. https://gameprogrammingpatterns.com
-- Alınan: kalıpları yalnız uyduğunda kullanmak (§3).
-
-Ousterhout, J. (2018). *A philosophy of software design* (1. baskı). Yaknyam Press.
-- Omurga. Metin içinde bölüm numarasıyla atıf yapılmıştır. Özet eşleme:
-  - Karmaşıklık, belirtileri (Böl. 2): §1.
-  - Stratejik programlama (Böl. 3, 16), iki kez tasarla (Böl. 11), önce yorum (Böl. 15), soyutlama artımları ve TDD (Böl. 19.2, 19.4): §2, §9.
-  - Derin modül (Böl. 4), bilgi gizleme (Böl. 5), genel amaçlı arayüz (Böl. 6), katmanlar ve tasarım öğelerinin maliyeti (Böl. 7), karmaşıklığı aşağı itme (Böl. 8), birleştir ya da ayır (Böl. 9), açık kod (Böl. 18), yazılım akımları (Böl. 19): §3, §4.
-  - Hatalar ve özel durumlar (Böl. 10): §5.
-  - Yorumlar (Böl. 12, 13, 15, 16), isimler (Böl. 14): §6.
-  - Tutarlılık (Böl. 17): §7.
-  - Performans (Böl. 20): §8.
-  - Kırmızı bayrak özeti: §10.
-
-Ousterhout, J., & Martin, R. C. (2025). *A philosophy of software design vs Clean Code* [GitHub deposu]. https://github.com/johnousterhout/aposd-vs-clean-code
-- Alınan: iki okulun metot uzunluğu, yorum ve TDD üzerindeki ayrışması (§4).
-
-Parnas, D. L. (1972). On the criteria to be used in decomposing systems into modules. *Communications of the ACM, 15*(12), 1053-1058. https://doi.org/10.1145/361598.361623
-- Alınan: her modülün bir tasarım kararını saklaması (§3, §4 S satırı).
-
-Vincent, J. (t.y.). *Superpowers* [GitHub deposu]. MIT lisansı. https://github.com/obra/superpowers
-- Alınan: düzeltmeden önce kök neden, tek varsayım ve tek değişiklik, üç başarısız düzeltmeden sonra durmak, taze kanıt (§9).
+Metin içi atıflar APA 7'ye göredir; kaynak gösterilmeyen kurallar bu yönergenin kendi kararlarıdır. Tam künyeler ve her kaynaktan alınan fikirler deponun README dosyasındadır: https://github.com/ozthealem/Ethical-AI-Constitution#references
 

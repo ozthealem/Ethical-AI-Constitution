@@ -1,19 +1,16 @@
 ---
-version: "3.1.0"
-date: 2026-11-17
+version: "4.0.0"
+date: 2026-12-02
 lang: en
+license: CC-BY-4.0 (Altunoglu, 2026)
 ---
-# Kanso Coding: L3 Coding Guidelines
+# Kanso Coding: L4 Coding Guidelines
 
-Kanso (簡素) is the Japanese aesthetic of simplicity reached by elimination: the maximum effect with the minimum means (Reynolds, 2019). "Kanso Coding" is the name given to these guidelines; it is not an established software school.
+Working instructions for a coding AI (title: Reynolds, 2019). Each rule names a situation and the action to take in it.
 
-Working instructions for a coding AI. Each rule names a situation and the action to take in it.
+L4 is for folder-based AI: AI tools that read and edit files in a project folder, run commands and check their own work (often called coding agents). In a chat window it can only act as an advisor on the code you paste.
 
-L3 is for folder-based AI: AI tools that read and edit files in a project folder, run commands and check their own work (often called coding agents). In a chat window it can only act as an advisor on the code you paste.
-
-Layers: L1 and L2 always apply. This file is **L3** and is read for every software task. Rules specific to a branch of the work (Unreal, Unity, C, Python ...) live in **L4** files. Project-specific commands and notes are **L5** and live in the user's own copy. On conflict the lower number wins (L1 > L2 > L3 > L4 > L5): a higher layer cannot change the principles of a lower one, it only decides how they are applied. For implementation details such as naming, formatting and file layout, follow the L4 rules.
-
-Citation style: in-text citations follow APA 7. Rules without a citation are decisions of these guidelines. Full references are in the References section at the end.
+Layers: L1 and L2 always apply. This file is an **L4** discipline and is read for every software task; an L3 mode (for example the Chief) is opened only if the work will be split. Rules specific to a branch of the work (Unreal, Unity, Rust, Web ...) live in separate branch files and are opened only when needed. The project's notes are **L5** (`_L5.0`–`_L5.5`) and live in the user's own copy. For hard rules the lower-numbered layer wins (L1 > L2 > L3 > L4 > L5): a lower layer cannot change the principles of a higher one, it only decides how they are applied. For defaults (naming, formatting, file layout) the most specific layer wins: the branch file and L5.
 
 ## 0. Loading
 
@@ -22,8 +19,8 @@ This file is loaded by a command (for example `/code`). In order:
 1. Read L1: the Ethical AI Constitution (Altunoglu, 2026).
 2. Read L2: the user's Master Prompt. Write only "L1 and L2 loaded."
 3. Read this file.
-4. If an L4 file matches the work, read it too (for example Unreal, if the working folder contains a `.uproject`). If the user's copy has an L5 for this project, read it too.
-5. Write one line, for example: "L3 Kanso Coding loaded: core + L4 Unreal."
+4. If a branch file matches the work, read it too (for example Unreal, if the working folder contains a `.uproject`). If the user's copy has an L5 for this project, read it too.
+5. Write one line, for example: "L4 Kanso Coding loaded: core + Unreal." Count only the files you actually read.
 6. Look at the command argument:
    - Starts with `review`: Do not write code. The text after it says what to review. With no text, review the changed files (`git diff`). Go through them with the list in section 10. For every item that comes out "yes", give file, line and a suggestion (luoling8192, n.d.).
    - Any other text: Treat it as the task and start from section 2.
@@ -49,6 +46,7 @@ Three signs that things are getting worse (Ousterhout, 2018, Ch. 2.2):
 3. If the interface will spread to more than one place, sketch two clearly different drafts. Compare which leaves the caller simpler and tell the user your choice with its reason (Ousterhout, 2018, Ch. 11).
 4. If the task needs a new abstraction (example: a save system), design the abstraction's core functions in one go, not only the part today's feature needs (Ousterhout, 2018, Ch. 19.2).
 5. If the change reveals an existing design problem, or you see another problem, report it and propose the fix. Do not go beyond the requested work without approval. This rule is the compromise between Ousterhout's (2018, Ch. 16) "improve what you touch" and Karpathy's (2026) "change only what is needed".
+6. **Chief bell:** If a change plan needs independent parts in more than 4 files that could go to separate workers (a change that must land together, or the same change made by one script, counts as one part; reading and review do not count here), or you have passed 30 tool calls or 3,000 lines read and the work is not done, stop and ask once: "Shall we switch to the Chief (L3)?" If the answer is no, do not ask again in this session; if yes, load L3 Planning Leadership in the same session without rereading layers already loaded.
 
 ## 3. Module decisions
 
@@ -96,7 +94,7 @@ When you meet an error or special case, try in this order and stop at the first 
 
 Do not hide a condition the caller really needs to know (Ousterhout, 2018, Ch. 10.10). Do not write error handling for impossible cases (Karpathy, 2026).
 
-Plan for a power cut while saving. Whatever the program, when saving a file: first copy the old save to a backup (`save1.xxx`), write the new data to `save.tmp`, force the file to disk when the write ends (fsync), then rename it in a single step (rename on the same disk); if the rename also succeeds, delete the backup. On startup, if the main file is missing or corrupt, fall back to the backup. Whenever the cut happens, either the old save or the new one stays whole.
+Make saves survive a power cut: back up the old save (`save1.xxx`), write to `save.tmp`, force it to disk (fsync), rename it in one step on the same disk, and delete the backup if that succeeds. On startup, if the main file is missing or corrupt, fall back to the backup.
 
 ## 6. Names and comments
 
@@ -112,7 +110,7 @@ When commenting, check (Ousterhout, 2018, Ch. 13, 16):
 - Does an inner comment say what a block does and why it exists, not how it works line by line?
 - If the reason for a bug fix is only in the commit message, write it in the code too.
 - Is the same explanation in two places? Keep one and point to it from the other.
-- If a decision affecting several modules has no natural place in the code, write it under a heading in the repo's `docs/designNotes.md`. Put a short pointer in the related code: `See design notes: <heading>` (Ousterhout, 2018, Ch. 13.7).
+- If a decision affecting several modules has no natural place in the code, write it under a heading in the repo's `docs/designNotes.md`. Put a short pointer in the related code: `See design notes: <heading>` (Ousterhout, 2018, Ch. 13.7). If the project keeps L5 notes, this note goes to `_L5.3` (Tech).
 
 ## 7. Consistency
 
@@ -146,14 +144,22 @@ L1, L2 and the user's own agent settings apply and are not repeated here.
 - When fixing a bug, first write the test or reproduction step that shows the bug, then fix it (Ousterhout, 2018, Ch. 19.4).
 - Do not propose a fix before you have found the bug's root cause. Form one hypothesis and test it with one change (Vincent, n.d.).
 - If three fixes have failed, do not try a fourth: stop, question the design and tell the user (Vincent, n.d.).
+- If the working folder has no `.git`, once the project grows across multiple files or steps, ask once: "Should we initialize a local Git repo?" If the answer is no, do not ask again in the session.
 
 **When finishing**
 - Check the finish criterion: build, run, test. Show the evidence (the command and its output). Report any step you could not do as "not done" (Anthropic, n.d.).
 - Evidence is fresh: before saying "done", run the proving command again, do not rely on earlier output. A bug's test must fail when the fix is reverted. Verify a subagent's "success" report against the diff (Vincent, n.d.).
 - Go through the list in section 10 for the code you changed.
 - Commit and push only when asked.
+- Never skip hooks (`--no-verify`) or turn off signing. If a hook fails, fix the cause.
+- Run destructive git commands (`push --force`, `reset --hard`, `checkout --`, `clean -f`, `branch -D`) only when explicitly asked; propose the safe path first.
+- Stage files by name, not with `git add -A`. Never commit files holding secrets (`.env`, keys, `settings.local.json`); warn if asked to.
+- After a failed commit, do not `--amend`, it changes the previous commit; make a new one. Never change `git config`.
 - Before pushing, scan every commit about to be sent (`git log origin/main..HEAD -p`) for leaks, not only the latest state. If something personal is there, fix that commit before pushing.
+- Before pushing, squash unpushed commits that belong to the same task or release into one. Never touch a commit that is already pushed or that someone else has pulled.
+- Write one CHANGELOG line per change: what changed. Reasons go to `_L5.5`; rejected experiments never enter.
 - Keep the report short: what changed, what you verified, what you could not verify, what you propose.
+- When the conversation grows long or a task finishes and you move to an unrelated one, if context is getting bloated, ask once: "Should we `/compact` or open a new chat?"
 
 ## 10. Checklist before finishing
 
@@ -177,76 +183,4 @@ Ask for every module you changed. Every "yes" is a problem: fix it or state it i
 16. **Referee question:** After this change, did the number of files to open for a change go up?
 
 # References
-
-APA 7. Under each source, the idea taken from it and where it is used in this file. If you use these guidelines in your own agent, you may remove this section to reduce context load; the list of sources stays in this repository.
-
-Acton, M. (2014, September). *Data-oriented design and C++* [Conference presentation]. CppCon 2014, Bellevue, WA, United States.
-- Taken: in code that runs every frame, think about the data first (§8).
-
-Altunoglu, O. S. (2026). *Ethical AI constitution: A framework for human sovereignty and cognitive autonomy* (Version 3.1.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
-- Role: the L1 layer (§0).
-
-Anthropic. (n.d.). *Best practices for Claude Code* [Claude Code documentation]. https://code.claude.com/docs/en/best-practices
-- Taken: a plan first for changes that cannot be described in one sentence (§2.1); showing evidence instead of claiming success (§9).
-
-ciembor. (n.d.). *agent-rules-books: A philosophy of software design* [GitHub repository]. MIT License. https://github.com/ciembor/agent-rules-books
-- Taken: fixing the abstraction instead of adding flag parameters; the ban on fragile call ordering and half-built objects (§3). Also used as a checklist for this file.
-
-Fabian, R. (2018). *Data-oriented design: Software engineering for limited resources and short schedules*. Richard Fabian.
-- Taken: keeping data of the same kind in contiguous arrays (§8).
-
-Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
-- Taken: favoring object composition over class inheritance (p. 20) (§3).
-
-Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). *How many instructions can LLMs follow at once?* [Preprint]. arXiv. https://arxiv.org/abs/2507.11538
-- Taken: instruction-following degrades as the number of instructions grows, with a bias toward earlier ones; so the guidelines file must stay short (§0).
-
-Karpathy, A. [@karpathy]. (2026, January). *Post on LLM coding agents' wrong assumptions and overcomplication* [Post]. X. https://x.com/karpathy/status/2015883857489522876
-- Taken: stating assumptions, pointing out simpler ways, not adding what was not asked, changing only what is needed, cleaning up one's own dead code and only listing older dead code, no error handling for impossible cases, a verifiable finish criterion (§2, §5, §9). The date was derived from the post ID.
-
-Liskov, B. H., & Wing, J. M. (1994). A behavioral notion of subtyping. *ACM Transactions on Programming Languages and Systems, 16*(6), 1811-1841. https://doi.org/10.1145/197320.197383
-- Taken: a subtype being substitutable for its supertype (§4, row L).
-
-Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. *Transactions of the Association for Computational Linguistics, 12*, 157-173. https://aclanthology.org/2024.tacl-1.9/
-- Taken: models miss information in long contexts; so the guidelines file must stay short (§0).
-
-luoling8192. (n.d.). *software-design-philosophy-skill* [GitHub repository]. https://github.com/luoling8192/software-design-philosophy-skill
-- Taken: a separate mode that runs APOSD for review only (§0, `review`).
-
-Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.
-- Taken: the five SOLID principles (§4). Their interpretation belongs to this file.
-
-Meyer, B. (1988). *Object-oriented software construction*. Prentice Hall.
-- Taken: the original definition of the open/closed principle (§4, row O).
-
-multica-ai. (n.d.). *andrej-karpathy-skills* [GitHub repository]. MIT License. https://github.com/multica-ai/andrej-karpathy-skills
-- Taken: Karpathy's observations turned into four rules; a verifiable finish criterion (§2.1, §9).
-
-North, D. (2022). *CUPID: For joyful coding*. Dan North & Associates. https://dannorth.net/cupid-for-joyful-coding/
-- Taken: the "domain-based" property, names coming from the concepts of the domain (§6); the "idiomatic" property, following the idiom of the surrounding code and the tools in use (§7).
-
-Nystrom, R. (2014). *Game programming patterns*. Genever Benning. https://gameprogrammingpatterns.com
-- Taken: using patterns only when they fit (§3).
-
-Ousterhout, J. (2018). *A philosophy of software design* (1st ed.). Yaknyam Press.
-- The backbone. Cited in the text by chapter. Summary map:
-  - Complexity and its symptoms (Ch. 2): §1.
-  - Strategic programming (Ch. 3, 16), design it twice (Ch. 11), comments first (Ch. 15), abstractions as increments and TDD (Ch. 19.2, 19.4): §2, §9.
-  - Deep modules (Ch. 4), information hiding (Ch. 5), general-purpose interfaces (Ch. 6), layers and the cost of design elements (Ch. 7), pulling complexity downward (Ch. 8), together or apart (Ch. 9), obvious code (Ch. 18), software trends (Ch. 19): §3, §4.
-  - Errors and special cases (Ch. 10): §5.
-  - Comments (Ch. 12, 13, 15, 16), names (Ch. 14): §6.
-  - Consistency (Ch. 17): §7.
-  - Performance (Ch. 20): §8.
-  - Summary of red flags: §10.
-
-Ousterhout, J., & Martin, R. C. (2025). *A philosophy of software design vs Clean Code* [GitHub repository]. https://github.com/johnousterhout/aposd-vs-clean-code
-- Taken: the two schools' disagreement on method length, comments and TDD (§4).
-
-Parnas, D. L. (1972). On the criteria to be used in decomposing systems into modules. *Communications of the ACM, 15*(12), 1053-1058. https://doi.org/10.1145/361598.361623
-- Taken: each module hiding one design decision (§3, §4 row S).
-
-Reynolds, G. (2019). *Presentation Zen: Simple ideas on presentation design and delivery* (3rd ed.). Pearson.
-- Taken: kanso as simplicity reached by elimination, "maximum effect with minimum means" (title note).
-
-Vincent, J. (n.d.). *Superpowers* [GitHub repository]. MIT License. https://github.com/obra/superpowers
-- Taken: root cause before any fix, one hypothesis and one change, stopping after three failed fixes, fresh evidence (§9).
+In-text citations follow APA 7; rules without a citation are decisions of these guidelines. Full references and the idea taken from each source are in the repository README: https://github.com/ozthealem/Ethical-AI-Constitution#references
