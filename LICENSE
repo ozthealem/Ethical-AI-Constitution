@@ -1,17 +1,13 @@
-This repository uses two licenses, from version 4.0.0 on.
+This repository is licensed under the Creative Commons Attribution 4.0
+International license (CC BY 4.0), from version 4.1.0 on.
 
-Universal core: CC0 1.0 Universal (public domain dedication)
-  L1_Ethical_AI_Constitution_en.md, L1_Ethical_AI_Constitution_tr.md
-  L2_Master_Prompt_Template_en.md, L2_Master_Prompt_Template_tr.md
-  README.md, README_tr.md, CHANGELOG.md, CITATION.cff
-  Full text: LICENSES/CC0-1.0.txt
-
-Functional core: Creative Commons Attribution 4.0 International (CC BY 4.0)
-  L3_Leading_en.md, L3_Leading_tr.md
-  L4_Coding_en.md, L4_Coding_tr.md
-  L4_Documenting_en.md, L4_Documenting_tr.md
-  Full text: https://creativecommons.org/licenses/by/4.0/legalcode
-  Attribution: Altunoglu, O. S. (2026). Ethical AI Constitution (Version 4.0.1).
+  Full text: LICENSES/CC-BY-4.0.txt
+  https://creativecommons.org/licenses/by/4.0/legalcode
+  Attribution: Altunoglu, O. S. (2026). Ethical AI Constitution (Version 4.1.0).
   https://doi.org/10.5281/zenodo.18685627
 
-Versions up to and including 3.1.0 were released entirely under CC0 1.0 and stay so.
+Earlier versions keep the licenses they were released under:
+  Up to and including 3.1.0: CC0 1.0 Universal for the whole repository.
+  4.0.0 and 4.0.1: CC0 1.0 for L1, the L2 templates and the repository texts;
+  CC BY 4.0 for L3 and L4.
+  CC0 1.0 full text: LICENSES/CC0-1.0.txt

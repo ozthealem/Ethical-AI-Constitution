@@ -162,8 +162,9 @@ Ask before each step that writes a file.
 ├── L4_Documenting_en.md               # Layer 4 discipline: Meticulous Documenting Guidelines (English)
 ├── L4_Documenting_tr.md               # Layer 4 discipline: Titiz Belgeleme Guidelines (Turkish)
 ├── CHANGELOG.md                       # Version history and evolution
-├── LICENSE                            # License scope: CC0 1.0 (L1, L2) and CC BY 4.0 (L3, L4)
-├── LICENSES/CC0-1.0.txt               # Full CC0 1.0 text
+├── LICENSE                            # License: CC BY 4.0; earlier versions keep theirs
+├── LICENSES/CC-BY-4.0.txt             # Full CC BY 4.0 text
+├── LICENSES/CC0-1.0.txt               # Full CC0 1.0 text, for versions up to 4.0.1
 ├── CITATION.cff                       # Academic citation metadata
 ├── README.md                          # This file
 └── README_tr.md                       # Turkish README
@@ -174,7 +175,7 @@ This framework emerged from a PhD research environment and private studio workfl
 
 ## Citation
 If you use this framework in your research, studio, or projects, please cite it using the information in the `CITATION.cff` file or as follows:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.0.1)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.1.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -200,7 +201,7 @@ Moved out of the L3 and L4 guideline files to keep context load minimal; each en
 Acton, M. (2014, September). *Data-oriented design and C++* [Conference presentation]. CppCon 2014, Bellevue, WA, United States.
 - Taken (Kanso Coding): in code that runs every frame, think about the data first (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 4.0.1). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 4.1.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Role (Kanso Coding, Meticulous Documenting, The Chief): the L1 layer (§0).
 
 Anthropic. (2025, June). *How we built our multi-agent research system* [Engineering blog]. https://www.anthropic.com/engineering/multi-agent-research-system
@@ -290,8 +291,6 @@ Vincent, J. (n.d.). *Superpowers* [GitHub repository]. MIT License. https://gith
 - Taken (Kanso Coding, The Chief): root cause before any fix, one hypothesis and one change, stopping after three failed fixes, fresh evidence (Kanso Coding §9; The Chief §6, §7).
 
 ## License
-From version 4.0.0 the repository uses two licenses (see `LICENSE`):
-- **Universal core, CC0 1.0:** L1, the L2 templates, the README files, the CHANGELOG and the citation file. Use them freely, without attribution.
-- **Functional core, CC BY 4.0:** the L3 modes and L4 disciplines. Use, adapt and share them, also commercially, with attribution to the author and this repository.
+From version 4.1.0 the whole repository is licensed under CC BY 4.0 (see `LICENSE`). Use, adapt and share it, also commercially, with attribution to the author and this repository. Credit is needed only when you share or publish the material; private use of the L2 template carries no obligation.
 
-The constitution and its template are meant to be universal, so they stay in the public domain. The modes and disciplines are a working method built on top of them, so they ask for credit. Versions up to 3.1.0 remain entirely CC0.
+Nothing is taken back. Versions up to 3.1.0 remain entirely CC0 1.0. In 4.0.0 and 4.0.1, L1, the L2 templates and the repository texts remain CC0 1.0. Anything taken from those versions stays free to use without conditions.

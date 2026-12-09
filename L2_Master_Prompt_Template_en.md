@@ -1,6 +1,6 @@
 ---
 title: Master Prompt Template (L2)
-version: 4.0.1
+version: 4.1.0
 lang: en
 doi: 10.5281/zenodo.18685627
 ---

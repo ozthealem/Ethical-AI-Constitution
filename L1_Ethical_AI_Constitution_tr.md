@@ -1,11 +1,11 @@
 ---
 title: Etik YZ Anayasası
 subtitle: İnsan Egemenliği ve Bilişsel Özerklik için Bir Çerçeve
-version: 4.0.1
+version: 4.1.0
 lang: tr
 date: 2026-11-17
 doi: 10.5281/zenodo.18685627
-license: CC0-1.0
+license: CC-BY-4.0 (Altunoglu, 2026)
 ---
 # Etik YZ Anayasası
 

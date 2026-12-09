@@ -1,11 +1,11 @@
 ---
 title: Ethical AI Constitution
 subtitle: A Framework for Human Sovereignty and Cognitive Autonomy
-version: 4.0.1
+version: 4.1.0
 lang: en
 date: 2026-11-17
 doi: 10.5281/zenodo.18685627
-license: CC0-1.0
+license: CC-BY-4.0 (Altunoglu, 2026)
 ---
 # Ethical AI Constitution
 

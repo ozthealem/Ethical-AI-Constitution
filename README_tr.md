@@ -126,7 +126,7 @@ flowchart TB
 Bu bölüm klasör bazlı bir YZ aracında bütün katmanları kurmak içindir.
 
 ### Elle Kurulum
-1. Bu depoyu indirin. En düşük token maliyetini istiyorsanız yalnız İngilizce dosyaları içeren sürüm paketini indirin.
+1. Bu depoyu indirin ya da sürüm sayfasından tek dilli paketi seçin: yalnız Türkçe dosyalar için TR, en düşük token maliyeti için yalnız İngilizce dosyaları içeren EN paketi.
 2. L2 şablonunu kopyalayın, doldurun ve gizli tutun; herkese açık bir depoya koymayın.
 3. Herkese açık dosyaları (L1, L3, L4) yerinde bırakın. Kurallarını notlarınıza kopyalamayın ki bir kural tek yerde değişsin.
 4. Aracınızın komut ya da beceri klasöründe her mod ve disiplin için bir komut oluşturun (örneğin `/yonet`, `/kodla`, `/dosyala`). Her komut, hangi dosyanın hangi bölümlerinin okunacağını söyleyen kısa bir açılış notudur; adımlar her yönergenin §0 bölümündedir.
@@ -160,8 +160,9 @@ Dosya yazan her adımdan önce bana sor.
 ├── L4_Documenting_en.md               # Katman 4 disiplini: Meticulous Documenting yönergeleri (İngilizce)
 ├── L4_Documenting_tr.md               # Katman 4 disiplini: Titiz Belgeleme yönergeleri (Türkçe)
 ├── CHANGELOG.md                       # Sürüm geçmişi ve gelişim
-├── LICENSE                            # Lisans kapsamı: CC0 1.0 (L1, L2) ve CC BY 4.0 (L3, L4)
-├── LICENSES/CC0-1.0.txt               # CC0 1.0 tam metni
+├── LICENSE                            # Lisans: CC BY 4.0; önceki sürümler kendi lisansını korur
+├── LICENSES/CC-BY-4.0.txt             # CC BY 4.0 tam metni
+├── LICENSES/CC0-1.0.txt               # CC0 1.0 tam metni, 4.0.1'e kadarki sürümler için
 ├── CITATION.cff                       # Akademik atıf bilgisi
 ├── README.md                          # İngilizce README
 └── README_tr.md                       # Bu dosya
@@ -172,7 +173,7 @@ Bu çerçeve bir doktora araştırma ortamından ve kişisel stüdyo iş akış�
 
 ## Atıf
 Bu çerçeveyi araştırmanızda, stüdyonuzda ya da projelerinizde kullanıyorsanız `CITATION.cff` dosyasındaki bilgiyle ya da şu biçimde atıf yapabilirsiniz:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.0.1)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.1.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -198,7 +199,7 @@ Bağlam yükü az kalsın diye L3 ve L4 dosyalarından buraya taşındı. Her ka
 Acton, M. (2014, Eylül). *Data-oriented design and C++* [Konferans sunumu]. CppCon 2014, Bellevue, WA, ABD.
 - Alınan (Zarif Kodlama): her karede çalışan kodda veriyi önce düşünmek (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Sürüm 4.0.1). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Sürüm 4.1.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Rolü (Zarif Kodlama, Titiz Belgeleme, Şef): L1 katmanı (§0).
 
 Anthropic. (2025, Haziran). *How we built our multi-agent research system* [Mühendislik blogu]. https://www.anthropic.com/engineering/multi-agent-research-system
@@ -288,8 +289,6 @@ Vincent, J. (t.y.). *Superpowers* [GitHub deposu]. MIT lisansı. https://github.
 - Alınan (Zarif Kodlama, Şef): düzeltmeden önce kök neden, tek varsayım ve tek değişiklik, üç başarısız düzeltmeden sonra durmak, taze kanıt (Zarif Kodlama §9; Şef §6, §7).
 
 ## Lisans
-4.0.0 sürümünden itibaren depo iki lisans kullanır (bkz. `LICENSE`):
-- **Evrensel çekirdek, CC0 1.0:** L1, L2 şablonları, README dosyaları, CHANGELOG ve atıf dosyası. Atıf yapmadan da kullanabilirsiniz, yapsanız hoş olur.
-- **İşlevsel çekirdek, CC BY 4.0:** L3 modları ve L4 disiplinleri. Yazara ve bu depoya atıf yaparak, ticari amaçla da kullanabilir, uyarlayabilir ve paylaşabilirsiniz.
+4.1.0 sürümünden itibaren deponun tamamı CC BY 4.0 lisanslıdır (bkz. `LICENSE`). Yazara ve bu depoya atıf yaparak, ticari amaçla da kullanabilir, uyarlayabilir ve paylaşabilirsiniz. Atıf yalnız malzemeyi paylaştığınızda ya da yayımladığınızda gerekir; L2 şablonunu kişisel kullanmak hiçbir yükümlülük doğurmaz.
 
-Anayasa ve şablonu evrensel olsun diye yazıldı, bu yüzden kamu malı olarak kalır. Modlar ve disiplinler onların üzerine kurulmuş bir çalışma yöntemidir, bu yüzden atıf ister. 3.1.0'a kadarki sürümler (3.1.0 dahil) tamamen CC0 olarak kalır.
+Hiçbir hak geri alınmaz. 3.1.0'a kadarki sürümler (3.1.0 dahil) tamamen CC0 1.0 olarak kalır. 4.0.0 ve 4.0.1'de L1, L2 şablonları ve depo metinleri CC0 1.0 olarak kalır. O sürümlerden alınan her şey koşulsuz kullanılmaya devam eder.

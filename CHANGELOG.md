@@ -1,4 +1,12 @@
 All notable changes to this project will be documented in this file.
+## [4.1.0] - 2026-12-09
+### Added
+- `LICENSES/CC-BY-4.0.txt`.
+### Changed
+- License: the whole repository is CC BY 4.0; versions up to 4.0.1 keep their licenses.
+- README_tr: Manual Setup names the TR package next to the EN package.
+- Version 4.1.0 across all documents and `CITATION.cff`.
+
 ## [4.0.1] - 2026-12-09
 ### Fixed
 - `CITATION.cff`: `license` holds a single value (CC-BY-4.0).
