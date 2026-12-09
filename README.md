@@ -174,7 +174,7 @@ This framework emerged from a PhD research environment and private studio workfl
 
 ## Citation
 If you use this framework in your research, studio, or projects, please cite it using the information in the `CITATION.cff` file or as follows:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.0.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.0.1)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -200,7 +200,7 @@ Moved out of the L3 and L4 guideline files to keep context load minimal; each en
 Acton, M. (2014, September). *Data-oriented design and C++* [Conference presentation]. CppCon 2014, Bellevue, WA, United States.
 - Taken (Kanso Coding): in code that runs every frame, think about the data first (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 4.0.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 4.0.1). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Role (Kanso Coding, Meticulous Documenting, The Chief): the L1 layer (§0).
 
 Anthropic. (2025, June). *How we built our multi-agent research system* [Engineering blog]. https://www.anthropic.com/engineering/multi-agent-research-system

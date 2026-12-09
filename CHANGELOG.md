@@ -1,4 +1,9 @@
 All notable changes to this project will be documented in this file.
+## [4.0.1] - 2026-12-09
+### Fixed
+- `CITATION.cff`: `license` holds a single value (CC-BY-4.0).
+- Version 4.0.1 across all documents and `CITATION.cff`.
+
 ## [4.0.0] - 2026-12-02
 ### Added
 - Tokenomy Test: every guideline was measured for its load cost and made leaner (about 450 tokens less per load). The concept is defined in the README.

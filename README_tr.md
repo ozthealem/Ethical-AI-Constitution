@@ -172,7 +172,7 @@ Bu çerçeve bir doktora araştırma ortamından ve kişisel stüdyo iş akış�
 
 ## Atıf
 Bu çerçeveyi araştırmanızda, stüdyonuzda ya da projelerinizde kullanıyorsanız `CITATION.cff` dosyasındaki bilgiyle ya da şu biçimde atıf yapabilirsiniz:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.0.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.0.1)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -198,7 +198,7 @@ Bağlam yükü az kalsın diye L3 ve L4 dosyalarından buraya taşındı. Her ka
 Acton, M. (2014, Eylül). *Data-oriented design and C++* [Konferans sunumu]. CppCon 2014, Bellevue, WA, ABD.
 - Alınan (Zarif Kodlama): her karede çalışan kodda veriyi önce düşünmek (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Sürüm 4.0.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Sürüm 4.0.1). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Rolü (Zarif Kodlama, Titiz Belgeleme, Şef): L1 katmanı (§0).
 
 Anthropic. (2025, Haziran). *How we built our multi-agent research system* [Mühendislik blogu]. https://www.anthropic.com/engineering/multi-agent-research-system
