@@ -191,7 +191,7 @@ Bu çerçeveyi araştırmanızda, stüdyonuzda ya da projelerinizde kullanıyors
 8. Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). _How many instructions can LLMs follow at once?_ [Ön baskı]. arXiv. https://arxiv.org/abs/2507.11538
 9. OpenAI. (2025). _Model Spec_. https://openai.com/spec (komuta zinciri: değiştirilebilen varsayılanların üstünde az sayıda sert kural).
 10. Chen, Y., Chen, J., He, C., Li, Y., Ji, Y., Wu, Y., Yang, D., Diao, L., Shou, L., Zhang, H., Li, H., & Chen, G. (2026). _Token economics for LLM agents: A dual-view study from computing and economics_ [Ön baskı]. arXiv. https://arxiv.org/abs/2605.09104
-11. Altunoğlu, Ö. S. (2026, 28-30 Nisan). _Daha etik ve beyin dostu bir yapay zekâ kullanımı mümkün mü?_ [Bildiri sunumu]. 4. Uluslararası İletişim, Dijitalleşme ve Toplum Sempozyumu (ICDS 2026), İstanbul Aydın Üniversitesi, İstanbul, Türkiye. https://icds.aydin.edu.tr/
+11. Altunoğlu, Ö. S. (2026). Daha etik ve beyin dostu bir yapay zekâ kullanımı mümkün mü? D. Akbulut (Ed.), _IV. Uluslararası İletişim Dijitalleşme ve Toplum Sempozyumu tam metin kitabı_ içinde (s. 380-397). İstanbul Aydın Üniversitesi İletişim Fakültesi. https://doi.org/10.5281/zenodo.25046765
 
 ### L3 ve L4 Yönergelerinin Kaynakları (APA 7)
 Bağlam yükü az kalsın diye L3 ve L4 dosyalarından buraya taşındı. Her kaynağın altında ondan alınan fikir ve onu kullanan yönerge yazılıdır.

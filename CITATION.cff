@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "If you use this framework, please cite it using these metadata."
 authors:
   - family-names: "Altunoglu"
-    given-names: "O. S."
+    given-names: "Ozgur Serdar"
+    orcid: "https://orcid.org/0000-0001-9457-0036"
 title: "Ethical AI Constitution: A Framework for Human Sovereignty"
 version: 4.1.0
 doi: 10.5281/zenodo.18685627

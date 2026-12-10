@@ -1,4 +1,9 @@
 All notable changes to this project will be documented in this file.
+## [Unreleased]
+### Changed
+- README, README_tr: reference 11 cites the published proceedings paper with its Zenodo DOI.
+- `CITATION.cff`: author's full name and ORCID.
+
 ## [4.1.0] - 2026-12-09
 ### Added
 - `LICENSES/CC-BY-4.0.txt`.

@@ -193,7 +193,7 @@ References 1-5 are the ones cited in the L1 Constitution; the L1 files carry onl
 8. Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). _How many instructions can LLMs follow at once?_ [Preprint]. arXiv. https://arxiv.org/abs/2507.11538
 9. OpenAI. (2025). _Model Spec_. https://openai.com/spec (chain of command: a small set of hard rules above overridable defaults).
 10. Chen, Y., Chen, J., He, C., Li, Y., Ji, Y., Wu, Y., Yang, D., Diao, L., Shou, L., Zhang, H., Li, H., & Chen, G. (2026). _Token economics for LLM agents: A dual-view study from computing and economics_ [Preprint]. arXiv. https://arxiv.org/abs/2605.09104
-11. Altunoğlu, Ö. S. (2026, April 28-30). _Daha etik ve beyin dostu bir yapay zekâ kullanımı mümkün mü?_ [Is a more ethical and brain-friendly use of artificial intelligence possible?] [Paper presentation]. 4th International Symposium on Communication, Digitalization, and Society (ICDS 2026), İstanbul Aydın University, İstanbul, Türkiye. https://icds.aydin.edu.tr/
+11. Altunoğlu, Ö. S. (2026). Daha etik ve beyin dostu bir yapay zekâ kullanımı mümkün mü? [Is a more ethical and brain-friendly use of artificial intelligence possible?]. In D. Akbulut (Ed.), _IV. Uluslararası İletişim Dijitalleşme ve Toplum Sempozyumu tam metin kitabı_ [4th International Communication Digitalization and Society Symposium proceedings] (pp. 380-397). İstanbul Aydın Üniversitesi İletişim Fakültesi. https://doi.org/10.5281/zenodo.25046765
 
 ### L3 and L4 Guidelines References (APA 7)
 Moved out of the L3 and L4 guideline files to keep context load minimal; each entry notes the principle taken and which guideline(s) apply it.
