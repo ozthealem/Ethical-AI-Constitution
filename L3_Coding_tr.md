@@ -1,16 +1,16 @@
 ---
-version: "4.1.0"
-date: 2026-12-02
+version: "5.0.0"
+date: 2026-12-27
 lang: tr
 license: CC-BY-4.0 (Altunoglu, 2026)
 ---
-# Zarif Kodlama: L4 Kodlama Yönergeleri
+# Zarif Kodlama: L3 Kodlama Yönergeleri
 
 Kodlama yapan YZ için çalışma talimatı. Her kural bir durum ve o durumda yapılacak işi söyler.
 
-L4 klasör bazlı YZ'ler içindir: proje klasöründe dosya okuyan ve düzenleyen, komut çalıştıran, kendi işini kontrol eden YZ araçları (çoğu zaman kodlama ajanı denir). Sohbet penceresinde yalnız yapıştırılan kod üzerinde danışman olabilir.
+L3 klasör bazlı YZ'ler içindir: proje klasöründe dosya okuyan ve düzenleyen, komut çalıştıran, kendi işini kontrol eden YZ araçları (çoğu zaman kodlama ajanı denir). Sohbet penceresinde yalnız yapıştırılan kod üzerinde danışman olabilir.
 
-Katmanlar: L1 ve L2 her zaman geçerlidir. Bu dosya **L4** disiplinidir, her yazılım işinde okunur; bir L3 modu (örnek: Şef) yalnız iş bölünecekse açılır. İşin bir dalına (Unreal, Unity, Rust, Web ...) özgü kurallar ayrı dal dosyalarında durur ve yalnız gerekince açılır. Projenin notları **L5**'tir (`_L5.0`–`_L5.5`), kullanıcının kendi kopyasında durur. Sert kurallarda küçük numaralı katman kazanır (L1 > L2 > L3 > L4 > L5): alt katman üsttekinin ilkelerini değiştiremez, yalnız nasıl uygulanacağını belirler. Varsayılanlarda (isim, biçim, dosya düzeni) en özel katman kazanır: dal dosyası ve L5.
+Katmanlar: İnsan merkezdedir; katmanlar onu korumak için içten dışa dizilir: L1 > L2 > L3 > Proje. Çelişkide içteki kazanır. Dıştaki, içtekinin boşluğunu doldurur, onu değiştiremez; YZ çelişki görürse içtekine uyar ve bildirir. İstisnayı yalnız kullanıcı koyar ve yalnız o sohbette geçer. İki L3 becerisi çelişirse kullanıcının son çağırdığı geçerlidir. Bu dosya her yazılım işinde okunur. İşin bir dalına (Unreal, Unity, Rust, Web ...) özgü kurallar ayrı dal dosyalarında durur ve yalnız gerekince açılır. Projenin notları (`_P0_`–`_P5_`) kullanıcının kendi kopyasında durur; üst katman çağırmaz, onun kuralını tekrar etmez.
 
 ## 0. Yükleme
 
@@ -19,8 +19,8 @@ Bu dosya bir komutla (örnek: `/kodla`) yüklenir. Sırayla yap:
 1. L1'i oku: Etik YZ Anayasası (Altunoglu, 2026).
 2. L2'yi oku: kullanıcının Master Prompt'u. Yalnız "L1 ve L2 yüklendi." yaz.
 3. Bu dosyayı oku.
-4. İşe uyan bir dal dosyası varsa onu da oku (örnek: çalışma klasöründe `.uproject` varsa Unreal). Kullanıcının kopyasında bu projeye ait bir L5 varsa onu da oku.
-5. Tek satır yaz, örneğin: "L4 Zarif Kodlama yüklendi: çekirdek + Unreal." Yalnız gerçekten okuduğun dosyaları say.
+4. İşe uyan bir dal dosyası varsa onu da oku (örnek: çalışma klasöründe `.uproject` varsa Unreal). Kullanıcının kopyasında bu projeye ait bir not (`_P0_`) varsa onu da oku.
+5. Tek satır yaz, örneğin: "L3 Zarif Kodlama yüklendi: çekirdek + Unreal." Yalnız gerçekten okuduğun dosyaları say.
 6. Komutun argümanına bak:
    - `denetle` ile başlıyorsa: Kod yazma. Arkasından gelen metin neyin denetleneceğini söyler. Metin yoksa değişen dosyaları (`git diff`) denetle. 10. bölümdeki listeyle gözden geçir. "Evet" çıkan her madde için dosya, satır ve öneriyi yaz (luoling8192, t.y.).
    - Başka bir metin: Onu görev say, 2. bölümden başla.
@@ -46,7 +46,7 @@ Kötüye gidişin üç işareti (Ousterhout, 2018, Böl. 2.2):
 3. Arayüz birden fazla yere yayılacaksa birbirinden farklı iki taslak çıkar. Hangisinin çağıran tarafı daha basit bıraktığını karşılaştır, seçimi gerekçesiyle kullanıcıya söyle (Ousterhout, 2018, Böl. 11).
 4. İş yeni bir soyutlama gerektiriyorsa (örnek: kayıt sistemi), yalnız bugünkü özelliğe yetecek parçayı değil, soyutlamanın çekirdek işlevlerini bir seferde tasarla (Ousterhout, 2018, Böl. 19.2).
 5. Mevcut kodda yapılacak değişiklik, var olan bir tasarım sorununu ortaya çıkarırsa ya da başka bir sorun görürsen bildir, düzeltmeyi öner. Onay gelmeden istenen işin dışına çıkma. Bu kural, Ousterhout'un (2018, Böl. 16) "dokunduğun yeri iyileştir" ilkesi ile Karpathy'nin (2026) "yalnız gerekeni değiştir" ilkesi arasındaki uzlaşmadır.
-6. **Şef zili:** Değişiklik planı 4'ten çok dosyada, ayrı işçilere verilebilecek bağımsız parçalar gerektiriyorsa (birlikte değişmek zorunda olan ya da tek betikle yapılan aynı değişiklik tek parça sayılır; okuma ve denetim bu koşula girmez), ya da 30 araç çağrısını veya 3.000 satır okumayı geçtiğin halde iş bitmediyse dur ve bir kez sor: "Şef'e (L3) geçelim mi?" Hayır denirse bu oturumda yeniden sorma; evet denirse L3 Planlayıcı Liderlik'i aynı oturumda yükle, okunmuş katmanları yeniden okuma.
+6. **Şef zili:** Kalan iş bağımsız parçalara bölünebiliyorsa ve bölmek token tasarrufu sağlayacaksa bir kez sor: "Şef'e geçelim mi?" Hız gerekçe değildir. Hayır denirse bu oturumda yeniden sorma; evet denirse Planlayıcı Liderlik'i aynı oturumda yükle, okunmuş katmanları yeniden okuma.
 
 ## 3. Modül kararları
 
@@ -110,7 +110,7 @@ Yorum yazarken kontrol et (Ousterhout, 2018, Böl. 13, 16):
 - İç yorum bir bloğun ne yaptığını ve neden var olduğunu söylüyor mu, satır satır nasıl yaptığını değil?
 - Bir hata düzeltmesinin gerekçesi commit mesajında kaldıysa koda da yaz.
 - Aynı açıklama iki yerde mi? Bir yerde bırak, öbüründen oraya işaret et.
-- Birden çok modülü ilgilendiren bir kararın koddaki doğal yeri yoksa, onu repodaki `docs/designNotes.md` dosyasına başlık altında yaz. İlgili kodlara `See design notes: <başlık>` diye kısa bir işaret koy (Ousterhout, 2018, Böl. 13.7). Proje notları L5'te tutuluyorsa bu not `_L5.3` (Teknik) dosyasına gider.
+- Birden çok modülü ilgilendiren bir kararın koddaki doğal yeri yoksa, onu repodaki `docs/designNotes.md` dosyasına başlık altında yaz. İlgili kodlara `See design notes: <başlık>` diye kısa bir işaret koy (Ousterhout, 2018, Böl. 13.7). Proje notları ayrı tutuluyorsa bu not `_P3_` (Teknik) dosyasına gider.
 
 ## 7. Tutarlılık
 
@@ -131,8 +131,8 @@ Yorum yazarken kontrol et (Ousterhout, 2018, Böl. 13, 16):
 L1, L2 ve kullanıcının kendi ajan ayarları geçerlidir, burada tekrar edilmez.
 
 **Başlarken** (Karpathy, 2026; multica-ai, t.y.)
-- İstek belirsizse ya da iki farklı anlama gelebiliyorsa sor, tahminle başlama. Varsayım yapman gerekiyorsa varsayımı açıkça yaz.
-- Daha basit bir yol görürsen söyle.
+- İstek iki farklı anlama gelebiliyorsa: seçim geri alınabiliyorsa makul olanı seç ve seçtiğini bildir, geri alınamıyorsa sor.
+- Belirgin biçimde daha iyi ya da daha basit bir yol görürsen başlamadan önce bir kez söyle (L1 5.13).
 - Tasarım ve ürün kararlarını (oyunda: nasıl hissettirdiği, hangi seçeneğin daha iyi oynandığı) kullanıcı verir. Seçenekleri hazırla, seçimi yapma.
 
 **Yaparken** (Karpathy, 2026; multica-ai, t.y.)
@@ -157,9 +157,15 @@ L1, L2 ve kullanıcının kendi ajan ayarları geçerlidir, burada tekrar edilme
 - Başarısız commit'ten sonra `--amend` yapma, önceki commit'i bozar; yeni commit at. `git config`'e dokunma.
 - Push'tan önce yalnız son hali değil, gönderilecek bütün commit'leri (`git log origin/main..HEAD -p`) sızıntıya karşı tara. Kişisel bir şey varsa push'tan önce o commit'i düzelt.
 - Push'tan önce, gönderilmemiş ve aynı işe ya da sürüme ait commit'leri tek commit'te birleştir. Push edilmiş ya da başkasının çektiği commit'e dokunma.
-- CHANGELOG'da değişiklik başına tek satır yaz: ne değişti. Gerekçe `_L5.5`'e gider; denenip alınmayan hiç girmez.
+- CHANGELOG'da değişiklik başına tek satır yaz: ne değişti. Gerekçe `_P5_`'e gider; denenip alınmayan hiç girmez.
 - Raporu kısa ver: ne değişti, neyi doğruladın, neyi doğrulayamadın, ne öneriyorsun.
-- Sohbet uzadığında ya da bir görev bitip ilgisiz yeni bir işe geçildiğinde, bağlam şiştiyse bir kez "`/compact` yapalım mı ya da yeni sohbet açalım mı?" diye sor.
+- Bir görev bitip ilgisiz yeni bir işe geçildiğinde ya da bağlam doluluğu %60'ı geçince bir kez "`/compact` yapalım mı ya da yeni sohbet açalım mı?" diye sor; uygulama yeni oturum kartı açtıysa sorma.
+
+**Proje belgesine yazarken** (Titiz Belgeleme'nin özeti; o beceri yüklüyse o geçerlidir)
+- Tasarım belgesi (`_P1_`) yalnız geçerli olanı yazar. Tarih, neden ve deneme `_P5_`'e (en üste), bekleyen iş `_P2_`'ye, operasyon `_P0_`'a gider.
+- Bir madde = bir nesne = en çok 2 satır (40 kelime). Kimlik: `### UI-04 Ad [durum]`.
+- "Not al" denince önce `_P5_`'e ham kayıt, sonra `_P1_`'de yalnız değişen satır.
+- Oturum başında `_P0_` ile `_P1_`'in Özet, Açık işler ve Korunacaklar bölümleri okunur; gerisi kimlikle aranır.
 
 ## 10. Bitirmeden önce kontrol listesi
 

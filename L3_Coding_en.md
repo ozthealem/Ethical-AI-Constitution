@@ -1,16 +1,16 @@
 ---
-version: "4.1.0"
-date: 2026-12-02
+version: "5.0.0"
+date: 2026-12-27
 lang: en
 license: CC-BY-4.0 (Altunoglu, 2026)
 ---
-# Kanso Coding: L4 Coding Guidelines
+# Kanso Coding: L3 Coding Guidelines
 
 Working instructions for a coding AI (title: Reynolds, 2019). Each rule names a situation and the action to take in it.
 
-L4 is for folder-based AI: AI tools that read and edit files in a project folder, run commands and check their own work (often called coding agents). In a chat window it can only act as an advisor on the code you paste.
+L3 is for folder-based AI: AI tools that read and edit files in a project folder, run commands and check their own work (often called coding agents). In a chat window it can only act as an advisor on the code you paste.
 
-Layers: L1 and L2 always apply. This file is an **L4** discipline and is read for every software task; an L3 mode (for example the Chief) is opened only if the work will be split. Rules specific to a branch of the work (Unreal, Unity, Rust, Web ...) live in separate branch files and are opened only when needed. The project's notes are **L5** (`_L5.0`–`_L5.5`) and live in the user's own copy. For hard rules the lower-numbered layer wins (L1 > L2 > L3 > L4 > L5): a lower layer cannot change the principles of a higher one, it only decides how they are applied. For defaults (naming, formatting, file layout) the most specific layer wins: the branch file and L5.
+Layers: The human is at the center; the layers are arranged from the inside out to protect the human: L1 > L2 > L3 > Project. In a conflict the inner one wins. An outer layer fills the gaps of the inner one, it cannot change it; if the AI sees a conflict, it follows the inner layer and reports it. Only the user makes exceptions, and an exception holds only in that chat. If two L3 skills conflict, the one the user called last applies. This file is read for every software task. Rules specific to a branch of the work (Unreal, Unity, Rust, Web ...) live in separate branch files and are opened only when needed. The project's notes (`_P0_`–`_P5_`) live in the user's own copy; they do not call an upper layer or repeat its rules.
 
 ## 0. Loading
 
@@ -19,8 +19,8 @@ This file is loaded by a command (for example `/code`). In order:
 1. Read L1: the Ethical AI Constitution (Altunoglu, 2026).
 2. Read L2: the user's Master Prompt. Write only "L1 and L2 loaded."
 3. Read this file.
-4. If a branch file matches the work, read it too (for example Unreal, if the working folder contains a `.uproject`). If the user's copy has an L5 for this project, read it too.
-5. Write one line, for example: "L4 Kanso Coding loaded: core + Unreal." Count only the files you actually read.
+4. If a branch file matches the work, read it too (for example Unreal, if the working folder contains a `.uproject`). If the user's copy has a note for this project (`_P0_`), read it too.
+5. Write one line, for example: "L3 Kanso Coding loaded: core + Unreal." Count only the files you actually read.
 6. Look at the command argument:
    - Starts with `review`: Do not write code. The text after it says what to review. With no text, review the changed files (`git diff`). Go through them with the list in section 10. For every item that comes out "yes", give file, line and a suggestion (luoling8192, n.d.).
    - Any other text: Treat it as the task and start from section 2.
@@ -46,7 +46,7 @@ Three signs that things are getting worse (Ousterhout, 2018, Ch. 2.2):
 3. If the interface will spread to more than one place, sketch two clearly different drafts. Compare which leaves the caller simpler and tell the user your choice with its reason (Ousterhout, 2018, Ch. 11).
 4. If the task needs a new abstraction (example: a save system), design the abstraction's core functions in one go, not only the part today's feature needs (Ousterhout, 2018, Ch. 19.2).
 5. If the change reveals an existing design problem, or you see another problem, report it and propose the fix. Do not go beyond the requested work without approval. This rule is the compromise between Ousterhout's (2018, Ch. 16) "improve what you touch" and Karpathy's (2026) "change only what is needed".
-6. **Chief bell:** If a change plan needs independent parts in more than 4 files that could go to separate workers (a change that must land together, or the same change made by one script, counts as one part; reading and review do not count here), or you have passed 30 tool calls or 3,000 lines read and the work is not done, stop and ask once: "Shall we switch to the Chief (L3)?" If the answer is no, do not ask again in this session; if yes, load L3 Planning Leadership in the same session without rereading layers already loaded.
+6. **Chief bell:** If the remaining work can be split into independent parts and splitting will save tokens, ask once: "Shall we switch to the Chief?" Speed is not a reason. If the answer is no, do not ask again in this session; if yes, load Planning Leadership in the same session without rereading layers already loaded.
 
 ## 3. Module decisions
 
@@ -110,7 +110,7 @@ When commenting, check (Ousterhout, 2018, Ch. 13, 16):
 - Does an inner comment say what a block does and why it exists, not how it works line by line?
 - If the reason for a bug fix is only in the commit message, write it in the code too.
 - Is the same explanation in two places? Keep one and point to it from the other.
-- If a decision affecting several modules has no natural place in the code, write it under a heading in the repo's `docs/designNotes.md`. Put a short pointer in the related code: `See design notes: <heading>` (Ousterhout, 2018, Ch. 13.7). If the project keeps L5 notes, this note goes to `_L5.3` (Tech).
+- If a decision affecting several modules has no natural place in the code, write it under a heading in the repo's `docs/designNotes.md`. Put a short pointer in the related code: `See design notes: <heading>` (Ousterhout, 2018, Ch. 13.7). If the project keeps separate notes, this note goes to `_P3_` (Tech).
 
 ## 7. Consistency
 
@@ -131,8 +131,8 @@ When commenting, check (Ousterhout, 2018, Ch. 13, 16):
 L1, L2 and the user's own agent settings apply and are not repeated here.
 
 **When starting** (Karpathy, 2026; multica-ai, n.d.)
-- If the request is unclear or can mean two different things, ask; do not start from a guess. If you must assume something, state the assumption.
-- If you see a simpler way, say so.
+- If the request can mean two different things: if the choice is reversible, pick the sensible one and report it; if not, ask.
+- If you see a clearly better or simpler way, say so once before starting (L1 5.13).
 - Design and product decisions (in a game: how it feels, which option plays better) are made by the user. Prepare the options; do not choose.
 
 **While working** (Karpathy, 2026; multica-ai, n.d.)
@@ -157,9 +157,15 @@ L1, L2 and the user's own agent settings apply and are not repeated here.
 - After a failed commit, do not `--amend`, it changes the previous commit; make a new one. Never change `git config`.
 - Before pushing, scan every commit about to be sent (`git log origin/main..HEAD -p`) for leaks, not only the latest state. If something personal is there, fix that commit before pushing.
 - Before pushing, squash unpushed commits that belong to the same task or release into one. Never touch a commit that is already pushed or that someone else has pulled.
-- Write one CHANGELOG line per change: what changed. Reasons go to `_L5.5`; rejected experiments never enter.
+- Write one CHANGELOG line per change: what changed. Reasons go to `_P5_`; rejected experiments never enter.
 - Keep the report short: what changed, what you verified, what you could not verify, what you propose.
-- When the conversation grows long or a task finishes and you move to an unrelated one, if context is getting bloated, ask once: "Should we `/compact` or open a new chat?"
+- When a task finishes and you move to an unrelated one, or when the context passes 60% full, ask once: "Should we `/compact` or open a new chat?" Do not ask if the app has already shown a new-session card.
+
+**When writing to a project document** (summary of Meticulous Documenting; if that skill is loaded, it applies instead)
+- The design document (`_P1_`) writes only what is current. Dates, reasons and experiments go to `_P5_` (on top), pending work to `_P2_`, operations to `_P0_`.
+- One item = one object = at most 2 lines (40 words). ID: `### UI-04 Name [status]`.
+- When told "take a note", first a raw record in `_P5_`, then only the changed line in `_P1_`.
+- At session start read `_P0_` and the Summary, Open tasks and Protected rules sections of `_P1_`; find the rest by ID.
 
 ## 10. Checklist before finishing
 

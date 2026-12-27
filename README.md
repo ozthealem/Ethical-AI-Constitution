@@ -1,13 +1,13 @@
 # Ethical AI Constitution
 **English** | [Türkçe (Oku Beni)](README_tr.md)
 
-This repository contains the **Ethical AI Constitution**: a human-first framework and operational protocol for working with AI systems without building up cognitive debt or surrendering creative autonomy. **Asimov’s Laws of Robotics** [[1]](#references) focused on physical safety, the tension between human and robot; this Constitution focuses on cognitive freedom, the tension between **individual sovereignty and the interests of AI companies**. The text was developed through cross-examination of AI models, presented at the [ICDS 2026](https://icds.aydin.edu.tr/) symposium [[11]](#references), and continues to evolve through iterative testing. In this human-centered system, built like an onion, L1 governs the core principles, L2 the personal data, and L3 and beyond the hierarchy between skills.
+This repository contains the **Ethical AI Constitution**: a human-first framework and operational protocol for working with AI systems without building up cognitive debt or surrendering creative autonomy. **Asimov’s Laws of Robotics** [[1]](#references) focused on physical safety, the tension between human and robot; this Constitution focuses on cognitive freedom, the tension between **individual sovereignty and the interests of AI companies**. The text was developed through cross-examination of AI models, presented at the [ICDS 2026](https://icds.aydin.edu.tr/) symposium [[11]](#references), and continues to evolve through iterative testing. In this human-centered system, built like an onion, L1 governs the core principles, L2 the personal data, and L3 the skills.
 
 - **L1 (Ethical AI Constitution):** [English](L1_Ethical_AI_Constitution_en.md) | [Türkçe](L1_Ethical_AI_Constitution_tr.md)
 - **L2 (Master Prompt Template):** [English](L2_Master_Prompt_Template_en.md) | [Türkçe](L2_Master_Prompt_Template_tr.md)
-- **L3 (Chief Mode: Leadership):** [English: The Chief](L3_Leading_en.md) | [Türkçe: Planlayıcı Liderlik (Şef)](L3_Leading_tr.md)
-- **L4 (Discipline: Coding):** [English: Kanso Coding](L4_Coding_en.md) | [Türkçe: Zarif Kodlama](L4_Coding_tr.md)
-- **L4 (Discipline: Documenting):** [English: Meticulous Documenting](L4_Documenting_en.md) | [Türkçe: Titiz Belgeleme](L4_Documenting_tr.md)
+- **L3 (Skill: Leadership):** [English: The Chief](L3_Leading_en.md) | [Türkçe: Planlayıcı Liderlik (Şef)](L3_Leading_tr.md)
+- **L3 (Skill: Coding):** [English: Kanso Coding](L3_Coding_en.md) | [Türkçe: Zarif Kodlama](L3_Coding_tr.md)
+- **L3 (Skill: Documenting):** [English: Meticulous Documenting](L3_Documenting_en.md) | [Türkçe: Titiz Belgeleme](L3_Documenting_tr.md)
 
 The Turkish and English versions of the layer files share the same section numbers. Numbers in square brackets point to the [References](#references) at the end of the page.
 
@@ -31,31 +31,31 @@ The **Ethical AI Constitution** defines the non-negotiable principles (L1) that 
 - **The final decision and the responsibility stay with the human.** Checking the output is still up to you.
 
 ## Operational Architecture: The Multi-Layered System
-The system is built in layers for the highest token efficiency and data privacy. With human will at the center, the layers reach outward like branches, from the general to the specific. Rules are of two kinds, **hard rules** and **defaults**, and conflicts are settled on these two axes:
-- **Hard rules:** in a conflict, the innermost layer (L1, the Constitution) wins (L1 > L2 > L3 > L4 > L5). Outer layers (higher numbers) can decide how a principle is applied, never change the principle itself.
-- **Defaults:** the outermost, that is, the most specific layer wins. So a project (L5) can change a discipline's default (L4) without touching its hard rules.
+The system is built in layers for the highest token efficiency and data privacy. The human is at the center; the layers are arranged from the inside out to protect the human: Human > L1 > L2 > L3 > Project.
+- **In a conflict the inner one wins.** An outer layer fills the gaps of the inner one, it cannot change it. If two L3 skills conflict, the one the user called last applies.
+- **Only the human makes exceptions,** because the responsibility is theirs. The AI cannot grant itself an exception. An exception holds only in that chat; one that should be permanent is written as a new article.
 
-This split follows the "chain of command" idea: a small set of non-overridable rules on the inside, a larger set of overridable defaults on the outside [[9]](#references).
+This order follows the "chain of command" idea: a rule at a higher level takes precedence over the one below it [[9]](#references).
 1. **Layer 1: The Constitution (Universal, fixed):** The only layer that never changes with the user or the task. It contains non-negotiable ethical values, sovereignty protocols (BaiB), and cognitive debt prevention rules. It defines the principles and boundaries of the AI. It is public, universal, and contains no personal data.
 2. **Layer 2: The Master Prompt (Personal):** Your personal working context: who you are, your tools, your limits. Use the public template files in this repo to create your own private version (kept locally).
 
-*L1 and L2 work in any AI interface, including a plain chat window. L3 and the layers after it are written for folder-based AI setups: tools that work inside a project folder, read and edit files, run commands and check their own work (often called coding agents). In a chat window, L3 can only act as an advisor on the code you paste; it cannot see the project, pick the right L4, or build and verify.*
+*L1 and L2 work in any AI interface, including a plain chat window. L3 is written for folder-based AI setups: tools that work inside a project folder, read and edit files, run commands and check their own work (often called coding agents). In a chat window, L3 can only act as an advisor on the code you paste; it cannot see the project, build or verify.*
 
-3. **Layer 3: Modes (How the session runs):** A session runs in at most one mode, and skips L3 when the task does not need one (a small job goes straight to its L4 discipline):
-   - *The Chief* (`/lead` / `/yonet`): deciding whether splitting pays off, dividing work into at most 4 non-overlapping packages, managing sub-sessions, and verifying the result independently. The Chief reads only the checklist of each discipline it manages; workers get the rules they need in their brief.
-   - Personal modes are possible too (for example a daily planning mode); they live in the user's own notes and are not published.
-4. **Layer 4: Disciplines (What kind of work):** Working rules for one kind of work. Several disciplines can be used in one session. Branches of a discipline (an engine, a language, a design field) are opened only when needed: a small public branch is a sub-heading, a larger or personal one is a separate file named after its discipline:
+3. **Layer 3: Skills (How the work is done):** Each skill holds the working rules for one kind of work and is called with its own command. Several skills can be used in one session. If no command is written, no layer is loaded; starting without layers is the user's right.
+   - *The Chief* (`/lead` / `/yonet`): deciding whether splitting will save tokens, dividing work into at most 4 non-overlapping packages, managing sub-sessions, and verifying the result independently. The Chief reads only the checklist of each skill it manages; workers do not know the conversation and get the rules they need in their brief.
    - *Kanso Coding* (`/code` / `/kodla`): software design, modularity, and test discipline. Sub-branches such as Unreal, Unity or Web are not published yet.
-   - *Meticulous Documenting* (`/docs` / `/dosyala`): living Design Documents, single-responsibility project files (`_L5.0`–`_L5.5`), and distillation.
-5. **Layer 5: Project Notes (Local only, `_L5.0`–`_L5.5`):** Vertical authority ends at L5. Inside L5, a single project's notes form a horizontal division of labor across separate single-purpose files (never published):
-   - `_L5.0_<Project>.md` (**Operations Gate**): commands, paths, publishing, and reading rules; read in full at session start (≤ 50 lines).
-   - `_L5.1_<Project>_DD.md` (**Design Document**): only what is true now; no history or rationale. Only its head (`Summary`, `Open tasks`, `Protected rules`, ≤ 60 lines) is read at session start, the rest by ID (`grep`).
-   - `_L5.2_<Project>_Todo.md` (**Todo**): undecided ideas and open questions.
-   - `_L5.3_<Project>_Tech.md` (**Technical**, optional): architecture guide to rebuild the code from scratch.
-   - `_L5.4_<Project>_Data.md` (**Data**, optional): tuning numbers and tables, one source per value.
-   - `_L5.5_<Project>_Release_Notes.md` (**Release Notes**): dates, rationale, rejected attempts, and test logs, newest on top.
-   
-   If you keep these notes outside the project folder (for example in a notes vault, so the repository stays free of AI files), the AI cannot find them by looking at the folder. A small **Project Table** solves this: one row per project, mapping the working folder to its `_L5.0` note and reading rule. Every other file points to this table, so a new project is added in one place.
+   - *Meticulous Documenting* (`/docs` / `/dosyala`): living Design Documents, single-responsibility project files (`_P0_`–`_P5_`), and distillation.
+   - Personal skills are possible too (for example daily planning); they live in the user's own notes and are not published. Branches of a skill (an engine, a language, a design field) are opened only when needed.
+
+**Project Notes (Local only, `_P0_`–`_P5_`):** Vertical authority ends at L3. Project notes are not a numbered layer, because everyone's project is different: they do not call an upper layer, do not repeat its rules and carry no directive that exceeds themselves. A single project's notes form a horizontal division of labor across separate single-purpose files (never published). A small project runs on a single note: `_P_<Project>.md`.
+   - `_P0_<Project>.md` (**Operations Gate**): commands, paths, publishing, and reading rules; read in full at session start (≤ 50 lines).
+   - `_P1_<Project>_DD.md` (**Design Document**): only what is true now; no history or rationale. Only its head (`Summary`, `Open tasks`, `Protected rules`, ≤ 60 lines) is read at session start, the rest by ID (`grep`).
+   - `_P2_<Project>_Todo.md` (**Todo**): undecided ideas and open questions.
+   - `_P3_<Project>_Tech.md` (**Technical**, optional): architecture guide to rebuild the code from scratch.
+   - `_P4_<Project>_Data.md` (**Data**, optional): tuning numbers and tables, one source per value.
+   - `_P5_<Project>_Release_Notes.md` (**Release Notes**): dates, rationale, rejected attempts, and test logs, newest on top.
+
+   If you keep these notes outside the project folder (for example in a notes vault, so the repository stays free of AI files), the AI cannot find them by looking at the folder. A small **Project Table** solves this: one row per project, mapping the working folder to its `_P0_` note and reading rule. Every other file points to this table, so a new project is added in one place.
 
 By combining these layers, you transform a generic AI into a high-performance, specialized tool that respects your cognitive boundaries while mastering your technical environment.
 
@@ -63,76 +63,77 @@ By combining these layers, you transform a generic AI into a high-performance, s
 **Tokenomy** (*Tokenomi* in Turkish) is the most efficient management of tokens, the smallest processing units of an AI system. Tokenomy is a design discipline: every token that is loaded or generated has to earn its place. The word is used here in a new sense. It is not *tokenomics*, the name given to the design of crypto tokens, nor *token economics*, which studies the price, budget and market of LLM tokens [[10]](#references). The question of Tokenomy is: "Which tokens can we remove from these guidelines and still have the system work the same way?" In the **Tokenomy Test**, every line loaded in a session is checked: "Would the AI's behavior change if this line were deleted?"
 
 The layered structure is task-oriented. It exists to keep frequently used, basic tokens in the inner layers and to call rarely used, specialized tokens only when needed. Every rule the AI reads costs tokens, and long instruction files are followed less reliably than short ones [[7]](#references)[[8]](#references). The layers exist so that a session loads only what its task needs:
-- L1 and L2 are loaded once per session.
-- For large jobs, the L3 mode (the Chief) is loaded first; for a small job it is not loaded at all. Each L4 discipline carries a one-line **Chief bell**: when the work grows past countable limits (more than 4 files, 30 tool calls or 3,000 lines read), it offers to switch to the Chief, so L3 waits without being loaded. Each L4 discipline is read only up to its branches; only the branch that matches the project (detected from its files) is opened. A Chief session reads only the checklists of the disciplines it manages. In narrow packages the workers read no layer files: the 2-3 rules they need are written in their brief.
-- From L5, the session reads only the `_L5.0` operations gate (≤ 50 lines) and the head of `_L5.1` (`Summary`, `Open tasks`, `Protected rules`, ≤ 60 lines). Release Notes (`_L5.5`), Technical (`_L5.3`), Data (`_L5.4`), and the rest of the DD are opened by ID or heading only when needed.
-- For the sake of Tokenomy, the full references for L1, L3 and L4 live here in the README rather than inside the prompt files, so every loaded guideline stays lean. For example, in the author's setup, a coding session in a game engine project loads about 20k tokens; loading every layer file at once would cost about 47k (estimates, about 3 bytes per token).
+- L1 and L2 are loaded when a command is called, and read once per session.
+- From L3, only the called skill is loaded. The coding and documenting skills carry a one-line **Chief bell**: if the remaining work can be split and splitting will save tokens, it offers once to switch to the Chief. Each skill is read only up to its branches; only the branch that matches the project (detected from its files) is opened. A Chief session reads only the checklists of the skills it manages. Workers read no layer files: the 2-3 rules they need are written in their brief.
+- From the project notes, the session reads only the `_P0_` operations gate (≤ 50 lines) and the head of `_P1_` (`Summary`, `Open tasks`, `Protected rules`, ≤ 60 lines). Release Notes (`_P5_`), Technical (`_P3_`), Data (`_P4_`), and the rest of the DD are opened by ID or heading only when needed.
+- For the sake of Tokenomy, the full references for L1 and L3 live here in the README rather than inside the prompt files, so every loaded guideline stays lean. For example, in the author's setup, a coding session in a game engine project loads about 33k tokens; loading every layer file at once would cost about 68k (estimates for the Turkish files, about 2 bytes per token).
 
 ### Architecture & Token Flow
 
 ```mermaid
 flowchart TB
-  subgraph VERTICAL["VERTICAL AUTHORITY HIERARCHY (Hard rules: L1 > L2 > L3 > L4 > L5 · Defaults: most specific wins)"]
+  subgraph VERTICAL["VERTICAL AUTHORITY (Human > L1 > L2 > L3 > Project · In a conflict the inner one wins)"]
     direction TB
+    H(["<b>HUMAN</b><br/>Center · Intent, decision, exception and responsibility"])
     L1["<b>L1 · Ethical AI Constitution</b><br/>Universal & fixed · BaiB loop · Cognitive debt prevention"]
     L2["<b>L2 · Master Prompt</b><br/>Personal context · Tools"]
-    L3["<b>L3 · Mode</b> (at most one, optional)<br/>/lead The Chief · personal modes"]
 
-    subgraph L4_GROUP["<b>L4 · Disciplines</b> (branches opened on demand)"]
+    subgraph L3_GROUP["<b>L3 · Skills</b> (only the called one is loaded)"]
       direction LR
-      L4A["<b>/code</b><br/>Kanso Coding<br/>Planned branches: Unreal · Unity · Web"]
-      L4B["<b>/docs</b><br/>Meticulous Documenting"]
+      L3A["<b>/lead</b><br/>The Chief"]
+      L3B["<b>/code</b><br/>Kanso Coding<br/>Planned branches: Unreal · Unity · Web"]
+      L3C["<b>/docs</b><br/>Meticulous Documenting"]
+      L3D["Personal skills"]
     end
 
-    L1 --> L2 --> L3 --> L4_GROUP
-    L2 -.->|"small job, no mode"| L4_GROUP
+    H --> L1 --> L2 --> L3_GROUP
   end
 
-  subgraph HORIZONTAL["L5 · PROJECT SUITE (Horizontal division of labor: single authority per file)"]
+  subgraph HORIZONTAL["PROJECT NOTES (Horizontal division of labor: single authority per file)"]
     direction TB
 
     subgraph SESSION_START["LOADED AT SESSION START (Fixed token budget)"]
       direction LR
-      L50["<b>_L5.0_&lt;Project&gt;.md</b><br/><i>Operations Gate</i><br/>Commands, paths, publish, reading rule<br/>(Read in full · ≤ 50 lines)"]
-      L51_HEAD["<b>_L5.1_&lt;Project&gt;_DD.md (Head)</b><br/><i>Summary + Open tasks + Protected rules</i><br/>(≤ 60 lines)"]
+      P0["<b>_P0_&lt;Project&gt;.md</b><br/><i>Operations Gate</i><br/>Commands, paths, publish, reading rule<br/>(Read in full · ≤ 50 lines)"]
+      P1_HEAD["<b>_P1_&lt;Project&gt;_DD.md (Head)</b><br/><i>Summary + Open tasks + Protected rules</i><br/>(≤ 60 lines)"]
     end
 
     subgraph ON_DEMAND["OPENED ON DEMAND (0 tokens at session start)"]
       direction LR
-      L51_BODY["<b>_L5.1_&lt;Project&gt;_DD.md (Body)</b><br/>Current rules, UI, copy (≤ 25 KB)<br/><i>Grep by ID: F-xx, UI-xx, M-xx</i>"]
-      L52["<b>_L5.2_&lt;Project&gt;_Todo.md</b><br/>Undecided ideas &amp; questions"]
-      L53["<b>_L5.3_&lt;Project&gt;_Tech.md</b><br/>Architecture &amp; rebuild guide (optional)"]
-      L54["<b>_L5.4_&lt;Project&gt;_Data.md</b><br/>Tuning values &amp; tables (optional)"]
-      L55["<b>_L5.5_&lt;Project&gt;_Release_Notes.md</b><br/>Dates, rationale, trials, test runs"]
+      P1_BODY["<b>_P1_&lt;Project&gt;_DD.md (Body)</b><br/>Current rules, UI, copy (≤ 25 KB)<br/><i>Grep by ID: F-xx, UI-xx, M-xx</i>"]
+      P2["<b>_P2_&lt;Project&gt;_Todo.md</b><br/>Undecided ideas &amp; questions"]
+      P3["<b>_P3_&lt;Project&gt;_Tech.md</b><br/>Architecture &amp; rebuild guide (optional)"]
+      P4["<b>_P4_&lt;Project&gt;_Data.md</b><br/>Tuning values &amp; tables (optional)"]
+      P5["<b>_P5_&lt;Project&gt;_Release_Notes.md</b><br/>Dates, rationale, trials, test runs"]
     end
 
-    L50 --> L51_HEAD
-    L50 -.->|"grep by ID"| L51_BODY
-    L50 -.->|"pick task"| L52
-    L50 -.->|"code structure"| L53
-    L50 -.->|"data check"| L54
-    L50 -.->|"history / why"| L55
-    L52 ==>|"once decided"| L51_HEAD
-    L55 ==>|"distill current result"| L51_BODY
+    P0 --> P1_HEAD
+    P0 -.->|"grep by ID"| P1_BODY
+    P0 -.->|"pick task"| P2
+    P0 -.->|"code structure"| P3
+    P0 -.->|"data check"| P4
+    P0 -.->|"history / why"| P5
+    P2 ==>|"once decided"| P1_HEAD
+    P5 ==>|"distill current result"| P1_BODY
   end
 
-  L4_GROUP --> L50
+  L3_GROUP --> P0
 ```
 
 ### About the Kanso Coding, Meticulous Documenting and The Chief Skills
-Kanso (簡素) is one of the principles of Zen aesthetics: simplicity reached by elimination, "the achievement of maximum effect with minimum means" [[6]](#references). It names a single quality, not the whole Zen tradition, which is also why the coding guidelines are not called "Zen coding". The *Kanso Coding* guideline (*Zarif Kodlama* in Turkish, L4) removes complexity from code rather than hiding it, and aims for a readable structure.
+Kanso (簡素) is one of the principles of Zen aesthetics: simplicity reached by elimination, "the achievement of maximum effect with minimum means" [[6]](#references). It names a single quality, not the whole Zen tradition, which is also why the coding guidelines are not called "Zen coding". The *Kanso Coding* guideline (*Zarif Kodlama* in Turkish, L3) removes complexity from code rather than hiding it, and aims for a readable structure.
 
-The other guidelines are named directly after their operational discipline: *Meticulous Documenting* (*Titiz Belgeleme*, L4) keeps living design documents concise and clean without losing data; *The Chief* (*Planlayıcı Liderlik / Şef*, L3) manages sub-sessions and verifies every diff and test without touching code directly. Every external idea is cited in the text and listed in the [References](#references).
+The other guidelines are named directly after their operational discipline: *Meticulous Documenting* (*Titiz Belgeleme*, L3) keeps living design documents concise and clean without losing data; *The Chief* (*Planlayıcı Liderlik / Şef*, L3) manages sub-sessions and verifies every diff and test without touching code directly. Every external idea is cited in the text and listed in the [References](#references).
 
 ## Detailed Setup for Folder-Based Use
 This section sets up all layers in a folder-based AI tool.
 
 ### Manual Setup
-1. Download this repository, or the English-only release package if you want the lowest token cost.
+1. Pick one of the two single-language packages on the release page: EN for the lowest token cost, TR for full readability in Turkish. The repository itself holds both languages.
 2. Copy the L2 template, fill it in, and keep it private, outside any public repository.
-3. Keep the public files (L1, L3, L4) where they are; do not copy their rules into your notes, so a rule is changed in one place.
-4. Create one command per mode or discipline in your tool's command or skill folder (for example `/lead`, `/code`, `/docs`). Each command is a short opening note that says which files and sections to read; §0 of each guideline lists the steps.
-5. For each project, write an `_L5.0_<Project>.md` operations note (≤ 50 lines). If your notes live outside the project folders, add a Project Table that maps each working folder to its note.
+3. Keep the public files (L1, L3) where they are; do not copy their rules into your notes, so a rule is changed in one place.
+4. Create one command per skill in your tool's command or skill folder (for example `/lead`, `/code`, `/docs`). Each command is a short opening note that says which files and sections to read; §0 of each guideline lists the steps.
+5. For each project, write a `_P0_<Project>.md` operations note (≤ 50 lines). If your notes live outside the project folders, add a Project Table that maps each working folder to its note.
 6. Start a session with a command and check that the AI answers with the one-line loading report.
 
 ### Let Your AI Do the Setup
@@ -143,7 +144,7 @@ Set up the Ethical AI Constitution layers for me from https://github.com/oztheal
 2. Download the repository to a folder I choose. Do not copy rule text anywhere else.
 3. Copy L2_Master_Prompt_Template_en.md to a private place I choose and help me fill it in by asking me questions. Never put it in a public repository.
 4. For /lead, /code and /docs, create one short command file each that points to the repository file and tells the AI to follow its §0 loading steps, skipping what you already loaded.
-5. Ask me which projects I work on, and draft an _L5.0_<Project>.md note for each, using the rule block in the appendix of L4_Documenting_en.md.
+5. Ask me which projects I work on, and draft a _P0_<Project>.md note for each that fits the table in §2 of L3_Documenting_en.md.
 6. Show me every file you created, then tell me to open a new session and try /lead.
 Ask before each step that writes a file.
 ```
@@ -155,12 +156,12 @@ Ask before each step that writes a file.
 ├── L1_Ethical_AI_Constitution_tr.md   # Layer 1: Universal Foundation (Turkish)
 ├── L2_Master_Prompt_Template_en.md    # Layer 2: Public Template (English)
 ├── L2_Master_Prompt_Template_tr.md    # Layer 2: Public Template (Turkish)
-├── L3_Leading_en.md                   # Layer 3 mode: The Chief Guidelines (English)
-├── L3_Leading_tr.md                   # Layer 3 mode: Planlayıcı Liderlik (Şef) Guidelines (Turkish)
-├── L4_Coding_en.md                    # Layer 4 discipline: Kanso Coding Guidelines (English)
-├── L4_Coding_tr.md                    # Layer 4 discipline: Zarif Kodlama Guidelines (Turkish)
-├── L4_Documenting_en.md               # Layer 4 discipline: Meticulous Documenting Guidelines (English)
-├── L4_Documenting_tr.md               # Layer 4 discipline: Titiz Belgeleme Guidelines (Turkish)
+├── L3_Leading_en.md                   # Layer 3 skill: The Chief Guidelines (English)
+├── L3_Leading_tr.md                   # Layer 3 skill: Planlayıcı Liderlik (Şef) Guidelines (Turkish)
+├── L3_Coding_en.md                    # Layer 3 skill: Kanso Coding Guidelines (English)
+├── L3_Coding_tr.md                    # Layer 3 skill: Zarif Kodlama Guidelines (Turkish)
+├── L3_Documenting_en.md               # Layer 3 skill: Meticulous Documenting Guidelines (English)
+├── L3_Documenting_tr.md               # Layer 3 skill: Titiz Belgeleme Guidelines (Turkish)
 ├── CHANGELOG.md                       # Version history and evolution
 ├── LICENSE                            # License: CC BY 4.0; earlier versions keep theirs
 ├── LICENSES/CC-BY-4.0.txt             # Full CC BY 4.0 text
@@ -175,7 +176,7 @@ This framework emerged from a PhD research environment and private studio workfl
 
 ## Citation
 If you use this framework in your research, studio, or projects, please cite it using the information in the `CITATION.cff` file or as follows:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 4.1.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 5.0.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -191,17 +192,17 @@ References 1-5 are the ones cited in the L1 Constitution; the L1 files carry onl
 6. Reynolds, G. (2019). _Presentation Zen: Simple ideas on presentation design and delivery_ (3rd ed.). Pearson.
 7. Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024). Lost in the middle: How language models use long contexts. _Transactions of the Association for Computational Linguistics, 12_, 157-173. https://aclanthology.org/2024.tacl-1.9/
 8. Jaroslawicz, D., Whiting, B., Shah, P., & Maamari, K. (2025). _How many instructions can LLMs follow at once?_ [Preprint]. arXiv. https://arxiv.org/abs/2507.11538
-9. OpenAI. (2025). _Model Spec_. https://openai.com/spec (chain of command: a small set of hard rules above overridable defaults).
+9. OpenAI. (2025). _Model Spec_. https://openai.com/spec (chain of command: a rule at a higher level takes precedence over the one below it).
 10. Chen, Y., Chen, J., He, C., Li, Y., Ji, Y., Wu, Y., Yang, D., Diao, L., Shou, L., Zhang, H., Li, H., & Chen, G. (2026). _Token economics for LLM agents: A dual-view study from computing and economics_ [Preprint]. arXiv. https://arxiv.org/abs/2605.09104
 11. Altunoğlu, Ö. S. (2026). Daha etik ve beyin dostu bir yapay zekâ kullanımı mümkün mü? [Is a more ethical and brain-friendly use of artificial intelligence possible?]. In D. Akbulut (Ed.), _IV. Uluslararası İletişim Dijitalleşme ve Toplum Sempozyumu tam metin kitabı_ [4th International Communication Digitalization and Society Symposium proceedings] (pp. 380-397). İstanbul Aydın Üniversitesi İletişim Fakültesi. https://doi.org/10.5281/zenodo.25046765
 
-### L3 and L4 Guidelines References (APA 7)
-Moved out of the L3 and L4 guideline files to keep context load minimal; each entry notes the principle taken and which guideline(s) apply it.
+### L3 Guidelines References (APA 7)
+Moved out of the L3 guideline files to keep context load minimal; each entry notes the principle taken and which guideline(s) apply it.
 
 Acton, M. (2014, September). *Data-oriented design and C++* [Conference presentation]. CppCon 2014, Bellevue, WA, United States.
 - Taken (Kanso Coding): in code that runs every frame, think about the data first (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 4.1.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 5.0.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Role (Kanso Coding, Meticulous Documenting, The Chief): the L1 layer (§0).
 
 Anthropic. (2025, June). *How we built our multi-agent research system* [Engineering blog]. https://www.anthropic.com/engineering/multi-agent-research-system

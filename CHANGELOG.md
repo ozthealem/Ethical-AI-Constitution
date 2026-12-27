@@ -1,8 +1,30 @@
 All notable changes to this project will be documented in this file.
-## [Unreleased]
+## [5.0.0] - 2026-12-27
+### Added
+- L1 5.13 A Better Way First: the AI names a clearly better method once, before starting.
+- L1 3.10 Rejection Gate: the AI searches live for a counterexample before saying something cannot be done.
+- L3 Coding §9: a five-line summary for writing to project documents.
+- README: the human stands at the center of the architecture diagram.
 ### Changed
+- Layers: L1, L2 and L3; modes and disciplines are one layer, L3 skills.
+- Authority: in a conflict the inner layer wins; only the user makes exceptions, valid in that chat.
+- `L4_Coding_*` is now `L3_Coding_*`, `L4_Documenting_*` is now `L3_Documenting_*`.
+- Project notes: `_L5.0`-`_L5.5` are now `_P0_`-`_P5_`; a small project uses one `_P_<Project>.md`.
+- Chief bell: asks when the remaining work can be split and splitting saves tokens.
+- L3 Leading: workers get a short brief, few tools and the cheapest model that can do the work.
+- L3 Leading: the Claude Code section names roles, with example models in one table.
+- L3 Leading: no prices in the file; the chief reads that day's prices and computes the cheapest model that can do the work.
+- L3 Coding: a request with two meanings is asked about only when the choice cannot be undone.
+- L3 Coding: the context question also comes when the context passes 60% full.
+- README: token estimates use about 2 bytes per token for Turkish.
+- README, README_tr: Manual Setup says what each release package is for: EN for the lowest token cost, TR for full readability.
 - README, README_tr: reference 11 cites the published proceedings paper with its Zenodo DOI.
 - `CITATION.cff`: author's full name and ORCID.
+- Version 5.0.0 across all documents and `CITATION.cff`.
+### Removed
+- The hard rule and default split.
+- L3 Leading: the price ratio threshold for workers.
+- L3 Documenting: the rule block copied into project notes.
 
 ## [4.1.0] - 2026-12-09
 ### Added
