@@ -1,5 +1,5 @@
 ---
-version: "5.0.0"
+version: "5.0.1"
 date: 2026-12-27
 lang: tr
 license: CC-BY-4.0 (Altunoglu, 2026)
@@ -159,7 +159,7 @@ L1, L2 ve kullanıcının kendi ajan ayarları geçerlidir, burada tekrar edilme
 - Push'tan önce, gönderilmemiş ve aynı işe ya da sürüme ait commit'leri tek commit'te birleştir. Push edilmiş ya da başkasının çektiği commit'e dokunma.
 - CHANGELOG'da değişiklik başına tek satır yaz: ne değişti. Gerekçe `_P5_`'e gider; denenip alınmayan hiç girmez.
 - Raporu kısa ver: ne değişti, neyi doğruladın, neyi doğrulayamadın, ne öneriyorsun.
-- Bir görev bitip ilgisiz yeni bir işe geçildiğinde ya da bağlam doluluğu %60'ı geçince bir kez "`/compact` yapalım mı ya da yeni sohbet açalım mı?" diye sor; uygulama yeni oturum kartı açtıysa sorma.
+- Bir görev bitip ilgisiz yeni bir işe geçildiğinde ya da bağlam doluluğu %60'ı geçince bir kez "Bağlamı sıkıştıralım mı ya da yeni sohbet açalım mı?" diye sor; uygulama yeni oturum kartı açtıysa sorma.
 
 **Proje belgesine yazarken** (Titiz Belgeleme'nin özeti; o beceri yüklüyse o geçerlidir)
 - Tasarım belgesi (`_P1_`) yalnız geçerli olanı yazar. Tarih, neden ve deneme `_P5_`'e (en üste), bekleyen iş `_P2_`'ye, operasyon `_P0_`'a gider.

@@ -1,5 +1,5 @@
 ---
-version: "5.0.0"
+version: "5.0.1"
 date: 2026-12-27
 lang: en
 license: CC-BY-4.0 (Altunoglu, 2026)
@@ -159,7 +159,7 @@ L1, L2 and the user's own agent settings apply and are not repeated here.
 - Before pushing, squash unpushed commits that belong to the same task or release into one. Never touch a commit that is already pushed or that someone else has pulled.
 - Write one CHANGELOG line per change: what changed. Reasons go to `_P5_`; rejected experiments never enter.
 - Keep the report short: what changed, what you verified, what you could not verify, what you propose.
-- When a task finishes and you move to an unrelated one, or when the context passes 60% full, ask once: "Should we `/compact` or open a new chat?" Do not ask if the app has already shown a new-session card.
+- When a task finishes and you move to an unrelated one, or when the context passes 60% full, ask once: "Should we compact the context or open a new chat?" Do not ask if the app has already shown a new-session card.
 
 **When writing to a project document** (summary of Meticulous Documenting; if that skill is loaded, it applies instead)
 - The design document (`_P1_`) writes only what is current. Dates, reasons and experiments go to `_P5_` (on top), pending work to `_P2_`, operations to `_P0_`.

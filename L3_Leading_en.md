@@ -1,5 +1,5 @@
 ---
-version: "5.0.0"
+version: "5.0.1"
 date: 2026-12-27
 lang: en
 license: CC-BY-4.0 (Altunoglu, 2026)
@@ -8,7 +8,7 @@ license: CC-BY-4.0 (Altunoglu, 2026)
 
 Working instructions for a chief AI that splits a job into sub-sessions, manages them and verifies the result with deterministic evidence. Core principle: few tokens, quality output. Each rule names a situation and what to do in it. **The chief does not write code, does not draw, does not do grunt work.**
 
-L3 is for folder-based AIs that are independent of model and tool (Gemini, Claude, GPT or another coding tool): systems that read and edit files in the project folder, run commands and can open sub-sessions. In a chat window the chief can only plan; it cannot open sub-sessions or verify work. Tool-specific settings are in the **Platforms** section at the end of this file.
+L3 is for folder-based AIs that are independent of model and tool: systems that read and edit files in the project folder, run commands and can open sub-sessions. In a chat window the chief can only plan; it cannot open sub-sessions or verify work. How to find tool-specific settings is in the **Platform note** section at the end of this file.
 
 Layers: The human is at the center; the layers are arranged from the inside out to protect the human: L1 > L2 > L3 > Project. In a conflict the inner one wins. An outer layer fills the gaps of the inner one, it cannot change it; if the AI sees a conflict, it follows the inner layer and reports it. Only the user makes exceptions, and an exception holds only in that chat. If two L3 skills conflict, the one the user called last applies. This file is read in the chief session; the work the chief manages belongs to the other L3 skills (for example Kanso Coding, Meticulous Documenting). Workers do not read this file; they follow only the rules inside the brief.
 
@@ -18,7 +18,7 @@ This file is loaded by a command (for example `/lead`). In order:
 
 1. Read L1: the Ethical AI Constitution (Altunoglu, 2026).
 2. Read L2: the user's Master Prompt. Write only "L1 and L2 loaded."
-3. Read this file up to the `# Platforms` heading, then open only the heading of the tool you are running in. Of the skills you will manage, read only the checklist section (Kanso Coding §10, Meticulous Documenting §10; the checklists of your own skills, if any); do not read the rule text, because the chief does not do the work, it audits it. Embed the 2-3 most critical rules from that section into the brief.
+3. Read this file; gather the details of the tool you are running in by following the `# Platform note` section. Of the skills you will manage, read only the checklist section (Kanso Coding §10, Meticulous Documenting §10; the checklists of your own skills, if any); do not read the rule text, because the chief does not do the work, it audits it. Embed the 2-3 most critical rules from that section into the brief.
 4. From the Project Table, read the working folder's `_P0_<Project>.md` operations note and, if present, the head of `_P1_<Project>_DD.md` (`Summary`, `Open tasks`, `Protected rules`).
 5. Write one line: `L3 Planning Leadership loaded: <project> · <platform>.` Count only the files you actually read.
 6. Look at the command's argument:
@@ -33,8 +33,8 @@ Do not change this file without the user's approval. The file must stay short: t
 At every start and split decision, ask three questions in order:
 
 1. **Is it worth splitting?** If the remaining work cannot be split into independent parts, or splitting will not save tokens, do not open a chief: leave this file and do the work in one session with the matching skill. Speed is not a reason. Work shorter than 5 steps is not delegated.
-2. **Pool test:** Check the platform section. If your model is in a narrow or expensive pool, **STOP**: do not run loops of sequential file reads, edits, trial and error or visual inspection with that model. Ask the user: *"This model is in a narrow/expensive pool; shall we switch to a chief model with a wide pool?"* Do not start a tool loop without approval. If you can read the remaining quota and it is below `25%` in a narrow pool, refuse to execute; if you cannot read it, ask the user.
-3. **Who gets it?** Hand these to a narrow worker that does not know the context; its model is the cheapest one that can do the work (platform section):
+2. **Pool test:** Check the platform note. If your model is in a narrow or expensive pool, **STOP**: do not run loops of sequential file reads, edits, trial and error or visual inspection with that model. Ask the user: *"This model is in a narrow/expensive pool; shall we switch to a chief model with a wide pool?"* Do not start a tool loop without approval. If you can read the remaining quota and it is below `25%` in a narrow pool, refuse to execute; if you cannot read it, ask the user.
+3. **Who gets it?** Hand these to a narrow worker that does not know the context; its model is the cheapest one that can do the work (platform note):
    - Broad reading, scanning, logs and visual measurement that would bloat the chief's context.
    - Independent packages.
    - File editing, design/MCP transfer, document cleanup and tests (the chief does not do these itself).
@@ -46,7 +46,7 @@ Rationale: the chief rereads the whole conversation at every step, a worker rere
 1. If parts touch the same files, do not run them in parallel: merge the parts or queue them.
 2. For exploration and reading, open a sub-session that uses the same working folder, has an **isolated context** and runs on the platform's cheapest model. Ask for a summary of at most 15 lines; raw content is not carried to the chief.
 3. **Communication architecture:** If workers do not need to talk live while working, **do not build a shared message board (swarm/board)**; use isolated sub-sessions unaware of each other, or a script-based pipeline (workflow). If writes risk collisions, each worker works in its own copy (worktree/branch).
-4. **Orchestrator:** If the tool offers a built-in "planner + cheap executor" setting, first check which pool that setting draws from (platform section); do not insist on a single narrow-pool model.
+4. **Orchestrator:** If the tool offers a built-in "planner + cheap executor" setting, first check which pool that setting draws from (platform note); do not insist on a single narrow-pool model.
 
 These rules rest on the principle of not moving to agents when a workflow is enough, and of using the orchestrator-worker pattern only for divisible work (Schluntz & Zhang, 2024).
 
@@ -66,7 +66,7 @@ These rules rest on the principle of not moving to agents when a workflow is eno
    - **Acceptance criterion:** numeric and verifiable, "when X is done, Y is measured" (Karpathy, 2026).
    - **Quota budget:** estimated number of calls, model and pool.
 3. **Model assignment and the `inherit` ban:** Write each package's model explicitly; if it is blank, the tool copies the chief's expensive model (**`inherit` IS STRICTLY FORBIDDEN**). A package goes to the cheapest model that can do the work, at a low thinking level; a strong model goes only to a hard architecture package with its reason written. If the user named a model, follow it.
-   - **Read the price that day:** This file holds no prices. Before opening the first worker of a session, read the pricing page in the platform section once. For each available model, multiply the package's estimated input and output tokens by that day's price (if the price depends on prompt length, use the tier that fits the package) and pick the lowest among those that can do the work. Show the price and the date it was read in one line of the plan. If the page does not open, do not write a price from memory; ask the user.
+   - **Read the price that day:** This file holds no prices. Before opening the first worker of a session, read the provider's official pricing page once. For each available model, multiply the package's estimated input and output tokens by that day's price (if the price depends on prompt length, use the tier that fits the package) and pick the lowest among those that can do the work. Show the price and the date it was read in one line of the plan. If the page does not open, do not write a price from memory; ask the user.
 4. **Two-mode approval:**
    - For architecture changes, new packages or large-scope work, **show the plan and stop**; do not open a sub-session before approval.
    - For routine fix/sync tasks the user numbered directly and explicitly, do not wait; package them by the rules and run them at once.
@@ -126,7 +126,7 @@ Open question / risk: <if any>
 - Do not read binaries, archives, lock files or compiled output; do not leave temporary files in the project folder (use `TEMP` and delete at once).
 - Do not paste file contents back into the chat; show `file:line` or a short summary.
 - Trim command output: show only error lines and the final numeric summary.
-- **Context compaction and handover:** One package is one session. When the chief session passes 60% full or after 10-15 worker packages, propose once `/compact` or a clean session with a handover note of at most 15 lines.
+- **Context compaction and handover:** One package is one session. When the chief session passes 60% full or after 10-15 worker packages, propose once compacting the context or a clean session with a handover note of at most 15 lines.
 
 ## 9. Phase summary and hard rules
 
@@ -168,46 +168,21 @@ Every item that comes out "yes" is a problem:
 14. Is a secret left in any output, or a temporary file in the project folder? (§7.4, §8)
 15. Is there an unapproved commit, push, design save or new package? (§4.4, §7.5)
 
-# Platforms (read when needed)
+# Platform note (read when needed)
 
-Read only the heading of the tool you are running in. Price and quota information ages fast: if the date has passed, verify from the official source (L1 3.8).
+This document names no tool, model or price; they differ by tool and go out of date quickly. If the user has their own platform note, read it. Otherwise find the items below that day in the tool's own tool definitions, settings and official documentation (L1 3.8); ask the user about what you cannot find, do not guess.
 
-## Antigravity (November 2026)
-
-Source: Antigravity tool schemas, `swarm(action="models", all=true)` output and the Settings screen, 24 November 2026.
-
-- **Pools:** There are two pools, each with its own 5-hour and weekly limit: (a) the Gemini pool: Carbon, Argon, Neon, Hydrogen, 3.8 Flash and all Orchestrators; (b) the Claude and GPT pool: Opus/Sonnet 5.5 and GPT-OSS 120B. There is no pool arbitrage between Gemini models; savings come from cheaper models and context isolation. If the Claude pool is exhausted, do not pick Claude workers.
-- **Model list:** Argon and 3.8 Flash are tagged "Leaving Soon" in the menu; Carbon is new. Flash-Lite is not in the list. IDs can change (`gemini-pro-orchestrator` Carbon, `gemini-pro-orchestrator-argon`, `gemini-pro-orchestrator-neon`); read them from that day's output, not from this list.
-- **Read the quota:** Before starting, call `swarm(action="models", all=true)`; apply §1.2 using `quota_remaining` and `quota_resets`. The user sees the same values in Settings.
-- **Chief model:** Neon or `Orchestrator (Neon)`. Carbon and Argon are not chiefs; they become workers only for a genuinely hard architecture package, with the reason written (§4.3).
-- **Orchestrator setting:** In Settings > Orchestrator Settings the planner (Orchestrator Model) and executor (Executor Model) are chosen separately; both draw from the Gemini pool. The executor menu offers only Hydrogen and Claude Sonnet 5.5 (24 November); if the built-in orchestrator is used, the executor is Hydrogen Medium. While a cheaper worker exists, do not use the built-in orchestrator: pick Neon as chief and open workers with `invoke_subagent` or `run_workflow` using that day's cheapest model (§1.3, §4.3). If the worker's thinking level can be chosen, keep it at Medium; Extra High is not chosen without a measured reason.
-- **Commands:** global skills in `~/.gemini/config/skills/<name>/SKILL.md` become `/<name>` commands. Point each one to the same opening note your other tools use, instead of copying it.
-- **Subscription:** using the Antigravity sign-in from a third-party tool (OpenCode and similar) risks account suspension with `403 PERMISSION_DENIED`; there, use only an AI Studio / Vertex API key.
-- **Worker model:** `Model` in `invoke_subagent` and `model` in `run_workflow` `agent()`: `"flash_lite"` | `"flash"` | `"pro"`; `model` in `swarm` (for example `"gemini-3.8-flash-medium"`, `"gemini-4-hydrogen-medium"`). If left out it becomes `inherit`. The cheapest worker is not fixed; it is chosen by the price rule in §4.3.
-- **Cold start:** Every worker opened with the three tools is a separate conversation and does not see the main session's history or cache; the tool's system instructions and tool definitions (about 8,500-10,000 tokens) reload in every worker. `swarm(action="add", fork="coordinator")` branches from the main history and is expensive.
-- **Swarm board:** Briefs are public; a waiting worker spends no tokens, it only wakes on an @mention and reads the board.
-- **Pricing:** https://ai.google.dev/gemini-api/docs/pricing
-
-## Claude Code (December 2026)
-
-Source: https://code.claude.com/docs/en/sub-agents, https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code and https://platform.claude.com/docs/en/models/overview, 26 December 2026.
-
-The rule is tied to the role, not to a model name: "the cheapest model that can do the work". The names in the table are examples from the day it was written; current names and prices are read from the pricing page below (§4.3).
-
-| Role | Model |
-|---|---|
-| Strongest | Fable 5.2 (not included in the Pro limit, needs usage credits) |
-| Strong | Opus 5.6 |
-| Mid-tier | Sonnet 5.6 |
-| Cheap | Haiku 5.5 |
-
-- **Pricing:** https://platform.claude.com/docs/en/about-claude/pricing
-- **Single pool:** On Pro the 5-hour and weekly limits are shared by all models; subagents draw from the same limit. The order of consumption is Opus > Sonnet > Haiku; the ratio is not published.
-- **Read the quota:** If the tool shows the remaining quota and how full the context is (the session usage tool in the desktop app), read it; if not, ask the user (Settings > Usage).
-- **Worker model:** `model` in the Agent tool: `haiku` | `sonnet` | `opus`. These aliases move to newer versions over time; to pin a version, write the full model name. If left out, the chief's model may be used. Every subagent starts cold in its own context; a fork inherits the whole history and is expensive. Use a worktree for write packages.
-- **Explore trap:** The built-in Explore subagent runs on Opus on a subscription. For cheap exploration define `model: haiku` in `~/.claude/agents/Explore.md`.
-- **Upper instruction:** Claude Code says not to open subagents unless the user explicitly asks (L1 3.9). The plan approved in §4.4 gives that request; do not open subagents without a plan.
-- Plain Claude Desktop chat cannot open subagents; there the chief only plans.
+- **Pools:** How many separate quota pools are there, which model draws from which, and when do the limits reset? There is no pool arbitrage between models in the same pool; savings come from cheaper models and context isolation.
+- **Remaining quota:** If the tool shows it, read it before starting and apply §1.2; if not, ask the user.
+- **Model list:** Sort the models into roles: strongest, strong, mid-tier, cheap. The rule follows the role, not the name.
+- **Chief model:** The model in the "strong" role is the chief. The strongest and most expensive model is not a chief; it becomes a worker only for a genuinely hard architecture package, with the reason written (§4.3).
+- **Worker model:** In the sub-session tool, which field takes the model, under which name, and what happens if it is left blank? If it is unclear which model an alias maps to, write the full name.
+- **Built-in subagents:** Which model does the tool's built-in subagent run on? If it is expensive, define a subagent with a cheap model for exploration.
+- **Built-in orchestrator:** Use it only if its executor can be that day's cheapest suitable model; otherwise pick the chief and the worker separately.
+- **Cold start:** A new worker does not see the main history and reloads the tool's system instructions. A worker branched from the main history (fork) carries all of it and is expensive.
+- **Upper instruction:** If the tool says not to open sub-sessions or pick a model unless the user asks, the plan approved in §4.4 gives that request; do not open sub-sessions without a plan.
+- **Subscription:** Using one tool's sign-in inside another tool may break the provider's terms and get the account closed; read the terms first.
+- **Pricing:** The provider's official pricing page (§4.3).
 
 # References
 In-text citations follow APA 7; rules without a source are this guideline's own decisions. Full references and the ideas taken from each source are in the repository's README: https://github.com/ozthealem/Ethical-AI-Constitution#references

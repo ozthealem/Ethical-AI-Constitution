@@ -22,7 +22,7 @@ Katman dosyalarının Türkçe ve İngilizce sürümleri aynı bölüm numaralar
 ## Nasıl Kullanılır
 - 1. seviye bir kullanıcı (sadece sohbet kutusundan tek oturumluk bir konuşma yapıyorsa): L1 katman dosyasını vermesi yeterlidir.
 - 2. seviye bir kullanıcı (tarafsız bir YZ deneyimi değil kendi kişisel yapısına uygun cevaplar almak istiyorsa): L1 katmanı üstüne kendi doldurduğu L2 şablonunu YZ'ye vermesi yeterlidir.
-- 3. seviye ve üstü kullanıcı (Antigravity, Claude Code, Codex, Cursor, GitHub Copilot, OpenCode gibi klasör tabanlı bir araçla proje yöneten): Depo bağlantısını YZ'ye verip [kurulum metnini](#kurulumu-yzye-yaptırın) yapıştırması yeterlidir. YZ sistemi ona göre uyarlar ve her oturumda yalnız gereken dosyaları okur.
+- 3. seviye ve üstü kullanıcı (klasör tabanlı bir YZ aracıyla proje yöneten): Depo bağlantısını YZ'ye verip [kurulum metnini](#kurulumu-yzye-yaptırın) yapıştırması yeterlidir. YZ sistemi ona göre uyarlar ve her oturumda yalnız gereken dosyaları okur.
 
 ## Sınırlar
 - **Uyma garantisi yoktur.** Bu bir yönerge metnidir, teknik bir kilit değildir. YZ bir kuralı gözden kaçırabilir; metin ve oturum uzadıkça bu ihtimal artar [[7]](#kaynakça)[[8]](#kaynakça).
@@ -50,10 +50,10 @@ Bu sıralama "komuta zinciri" fikrini izler: üst düzeydeki kural alttakinin ö
 **Proje Notları (yalnız yerel, `_P0_`–`_P5_`):** Dikey yetki L3'te biter. Proje notları numaralı bir katman değildir, çünkü herkesin projesi başkadır: üst katman çağırmaz, onun kuralını tekrar etmez, kendini aşan bir yönerge taşımaz. Tek bir projenin notları, her biri tek işe yarayan ayrı dosyalar arasında yatay bir iş bölümü kurar (hiçbiri yayımlanmaz). Küçük proje tek notla yürür: `_P_<Proje>.md`.
    - `_P0_<Proje>.md` (**Operasyon Kapısı**): komutlar, yollar, yayın ve okuma kuralları. Oturum başında tamamı okunur (≤ 50 satır).
    - `_P1_<Proje>_DD.md` (**Tasarım Belgesi**): yalnız şu an geçerli olan; tarihçe ve gerekçe yok. Oturum başında yalnız baş kısmı (`Özet`, `Açık işler`, `Korunacaklar`, ≤ 60 satır) okunur, gerisi kimlik numarasıyla (`grep`) bulunur.
-   - `_P2_<Proje>_Todo.md` (**Yapılacaklar**): karara bağlanmamış fikirler ve açık sorular.
-   - `_P3_<Proje>_Tech.md` (**Teknik**, isteğe bağlı): kodu sıfırdan yeniden kurmak için mimari rehberi.
+   - `_P2_<Proje>_Yapilacaklar.md` (**Yapılacaklar**): karara bağlanmamış fikirler ve açık sorular.
+   - `_P3_<Proje>_Teknik.md` (**Teknik**, isteğe bağlı): kodu sıfırdan yeniden kurmak için mimari rehberi.
    - `_P4_<Proje>_Data.md` (**Veri**, isteğe bağlı): ayar sayıları ve tablolar, her değer için tek kaynak.
-   - `_P5_<Proje>_Release_Notes.md` (**Sürüm Notları**): tarihler, gerekçeler, vazgeçilen denemeler ve test kayıtları, en yenisi üstte.
+   - `_P5_<Proje>_Surum_Notlari.md` (**Sürüm Notları**): tarihler, gerekçeler, vazgeçilen denemeler ve test kayıtları, en yenisi üstte.
 
    Bu notları proje klasörünün dışında tutuyorsanız (örneğin depo YZ dosyalarından arınmış kalsın diye bir not kasasında), YZ klasöre bakarak onları bulamaz. Bunu küçük bir **Proje Tablosu** çözer: her proje için bir satır, çalışma klasörünü `_P0_` notuna ve okuma kuralına bağlar. Diğer bütün dosyalar bu tabloyu gösterir, böylece yeni proje tek yere eklenir.
 
@@ -101,10 +101,10 @@ flowchart TB
     subgraph ON_DEMAND["GEREKİNCE AÇILIR (Oturum başında 0 token)"]
       direction LR
       P1_BODY["<b>_P1_&lt;Proje&gt;_DD.md (Gövde)</b><br/>Güncel kurallar, arayüz, metin (≤ 25 KB)<br/><i>Kimlikle grep: F-xx, UI-xx, M-xx</i>"]
-      P2["<b>_P2_&lt;Proje&gt;_Todo.md</b><br/>Kararsız fikirler ve sorular"]
-      P3["<b>_P3_&lt;Proje&gt;_Tech.md</b><br/>Mimari ve yeniden kurma rehberi (isteğe bağlı)"]
+      P2["<b>_P2_&lt;Proje&gt;_Yapilacaklar.md</b><br/>Kararsız fikirler ve sorular"]
+      P3["<b>_P3_&lt;Proje&gt;_Teknik.md</b><br/>Mimari ve yeniden kurma rehberi (isteğe bağlı)"]
       P4["<b>_P4_&lt;Proje&gt;_Data.md</b><br/>Ayar değerleri ve tablolar (isteğe bağlı)"]
-      P5["<b>_P5_&lt;Proje&gt;_Release_Notes.md</b><br/>Tarihler, gerekçeler, denemeler, testler"]
+      P5["<b>_P5_&lt;Proje&gt;_Surum_Notlari.md</b><br/>Tarihler, gerekçeler, denemeler, testler"]
     end
 
     P0 --> P1_HEAD
@@ -174,7 +174,7 @@ Bu çerçeve bir doktora araştırma ortamından ve kişisel stüdyo iş akış�
 
 ## Atıf
 Bu çerçeveyi araştırmanızda, stüdyonuzda ya da projelerinizde kullanıyorsanız `CITATION.cff` dosyasındaki bilgiyle ya da şu biçimde atıf yapabilirsiniz:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 5.0.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 5.0.1)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -200,7 +200,7 @@ Bağlam yükü az kalsın diye L3 dosyalarından buraya taşındı. Her kaynağ�
 Acton, M. (2014, Eylül). *Data-oriented design and C++* [Konferans sunumu]. CppCon 2014, Bellevue, WA, ABD.
 - Alınan (Zarif Kodlama): her karede çalışan kodda veriyi önce düşünmek (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Sürüm 5.0.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Sürüm 5.0.1). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Rolü (Zarif Kodlama, Titiz Belgeleme, Şef): L1 katmanı (§0).
 
 Anthropic. (2025, Haziran). *How we built our multi-agent research system* [Mühendislik blogu]. https://www.anthropic.com/engineering/multi-agent-research-system

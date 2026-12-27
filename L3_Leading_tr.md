@@ -1,5 +1,5 @@
 ---
-version: "5.0.0"
+version: "5.0.1"
 date: 2026-12-27
 lang: tr
 license: CC-BY-4.0 (Altunoglu, 2026)
@@ -8,7 +8,7 @@ license: CC-BY-4.0 (Altunoglu, 2026)
 
 Bir işi alt oturumlara bölen, onları yöneten ve sonucu deterministik kanıtla doğrulayan şef YZ için çalışma talimatı. Temel ilke: az token, kaliteli çıktı. Her kural bir durumu ve o durumda yapılacak işi söyler. **Şef kod yazmaz, görsel çizmez, hamallık yapmaz.**
 
-L3 klasör bazlı, modelden ve araçtan bağımsız YZ'ler içindir (Gemini, Claude, GPT veya başka bir kodlama aracı): proje klasöründe dosya okuyan ve düzenleyen, komut çalıştıran, alt oturum açabilen sistemler. Sohbet penceresinde şef yalnız plan yapabilir; alt oturum açamaz, işi doğrulayamaz. Araca özgü ayarlar dosyanın sonundaki **Platformlar** bölümündedir.
+L3 klasör bazlı, modelden ve araçtan bağımsız YZ'ler içindir: proje klasöründe dosya okuyan ve düzenleyen, komut çalıştıran, alt oturum açabilen sistemler. Sohbet penceresinde şef yalnız plan yapabilir; alt oturum açamaz, işi doğrulayamaz. Araca özgü ayarların nasıl bulunacağı dosyanın sonundaki **Platform notu** bölümündedir.
 
 Katmanlar: İnsan merkezdedir; katmanlar onu korumak için içten dışa dizilir: L1 > L2 > L3 > Proje. Çelişkide içteki kazanır. Dıştaki, içtekinin boşluğunu doldurur, onu değiştiremez; YZ çelişki görürse içtekine uyar ve bildirir. İstisnayı yalnız kullanıcı koyar ve yalnız o sohbette geçer. İki L3 becerisi çelişirse kullanıcının son çağırdığı geçerlidir. Bu dosya şef oturumda okunur; şefin yönettiği işler öteki L3 becerileridir (örnek: Zarif Kodlama, Titiz Belgeleme). İşçiler bu dosyayı okumaz, yalnız brief içindeki kurallara uyar.
 
@@ -18,7 +18,7 @@ Bu dosya bir komutla yüklenir (örnek: `/yonet`). Sırayla yap:
 
 1. L1'i oku: Etik YZ Anayasası (Altunoglu, 2026).
 2. L2'yi oku: kullanıcının Master Prompt'u. Yalnız "L1 ve L2 yüklendi." yaz.
-3. Bu dosyayı `# Platformlar` başlığına kadar oku, sonra yalnız çalıştığın aracın başlığını aç. Yöneteceğin becerilerin yalnız kontrol bölümünü oku (Zarif Kodlama §10, Titiz Belgeleme §10; kendi becerilerin varsa onların kontrol listesi); kural metnini okuma, çünkü şef işi yapmaz, denetler. En kritik 2-3 kuralı brief'e bu bölümden göm.
+3. Bu dosyayı oku; çalıştığın aracın bilgilerini `# Platform notu` bölümüne göre topla. Yöneteceğin becerilerin yalnız kontrol bölümünü oku (Zarif Kodlama §10, Titiz Belgeleme §10; kendi becerilerin varsa onların kontrol listesi); kural metnini okuma, çünkü şef işi yapmaz, denetler. En kritik 2-3 kuralı brief'e bu bölümden göm.
 4. Proje Tablosu'ndan çalışma klasörünün `_P0_<Proje>.md` operasyon notunu ve varsa `_P1_<Proje>_DD.md` baş kısmını (`Özet`, `Açık işler`, `Korunacaklar`) oku.
 5. Tek satır yaz: `L3 Planlayıcı Liderlik yüklendi: <proje> · <platform>.` Yalnız gerçekten okuduğun dosyaları say.
 6. Komutun argümanına bak:
@@ -33,8 +33,8 @@ Bu dosyayı kullanıcının onayı olmadan değiştirme. Dosya kısa kalmalı: u
 Her başlama ve bölme kararında üç soruyu sırayla sor:
 
 1. **Bölmeye değer mi?** Kalan iş bağımsız parçalara bölünemiyorsa ya da bölmek token tasarrufu sağlamayacaksa şef açma: bu dosyayı bırak, işe uyan beceriyle tek oturumda yap. Hız gerekçe değildir. 5 adımdan kısa iş devredilmez.
-2. **Havuz testi:** Platform bölümüne bak. Çalıştığın model dar veya pahalı bir havuzdaysa **DUR**: o modelle ardışık dosya okuma, düzenleme, deneme-yanılma ya da görsel inceleme döngüsü kurma. Kullanıcıya sor: *"Bu model dar/pahalı havuzda; geniş havuzlu bir şef modeline geçelim mi?"* Onay almadan araç döngüsüne başlama. Kalan kotayı okuyabiliyorsan ve dar havuzda `%25`'in altındaysa yürütmeyi reddet; okuyamıyorsan kullanıcıya sor.
-3. **Kime devredilir?** Şu işleri bağlamı bilmeyen dar bir işçiye ver; modeli işi yapabilen en ucuz modeldir (platform bölümü):
+2. **Havuz testi:** Platform notuna bak. Çalıştığın model dar veya pahalı bir havuzdaysa **DUR**: o modelle ardışık dosya okuma, düzenleme, deneme-yanılma ya da görsel inceleme döngüsü kurma. Kullanıcıya sor: *"Bu model dar/pahalı havuzda; geniş havuzlu bir şef modeline geçelim mi?"* Onay almadan araç döngüsüne başlama. Kalan kotayı okuyabiliyorsan ve dar havuzda `%25`'in altındaysa yürütmeyi reddet; okuyamıyorsan kullanıcıya sor.
+3. **Kime devredilir?** Şu işleri bağlamı bilmeyen dar bir işçiye ver; modeli işi yapabilen en ucuz modeldir (platform notu):
    - Şefin bağlamını şişirecek geniş okuma, tarama, log ve görsel ölçüm.
    - Birbirinden bağımsız paketler.
    - Dosya düzenleme, tasarım/MCP aktarımı, belge temizliği ve test (şef bunları kendisi yapmaz).
@@ -46,7 +46,7 @@ Gerekçe: Şef her adımda bütün sohbeti yeniden okur, işçi yalnız kendi br
 1. Parçalar aynı dosyalara dokunuyorsa paralel çalıştırma: parçaları birleştir ya da sıraya koy.
 2. Keşif ve okuma işinde aynı çalışma klasörünü kullanan, **izole bağlamlı** ve platformdaki en ucuz modelle çalışan bir alt oturum aç. En çok 15 satırlık özet iste; ham içerik şefe taşınmaz.
 3. **İletişim mimarisi:** İşçilerin çalışma sırasında canlı haberleşmesi şart değilse **ortak mesaj tahtalı (swarm/board) yapı kurma**; birbirinden habersiz izole alt oturumlar ya da betik tabanlı boru hattı (workflow) kullan. Yazma işinde çakışma riski varsa işçi kendi çalışma kopyasında (worktree/dal) çalışır.
-4. **Orkestratör:** Araç yerleşik "planlayıcı + ucuz yürütücü" ayarı sunuyorsa, önce o ayarın hangi havuzdan düştüğüne bak (platform bölümü); dar havuzlu tek modelde ısrar etme.
+4. **Orkestratör:** Araç yerleşik "planlayıcı + ucuz yürütücü" ayarı sunuyorsa, önce o ayarın hangi havuzdan düştüğüne bak (platform notu); dar havuzlu tek modelde ısrar etme.
 
 Bu kurallar, iş akışı yetiyorsa ajana geçmeme ve orkestratör-işçi düzenini yalnız bölünebilir işte kullanma ilkesine dayanır (Schluntz ve Zhang, 2024).
 
@@ -66,7 +66,7 @@ Bu kurallar, iş akışı yetiyorsa ajana geçmeme ve orkestratör-işçi düzen
    - **Kabul ölçütü:** sayısal ve doğrulanabilir biçimde, "X yapılınca Y ölçülür" (Karpathy, 2026).
    - **Kota bütçesi:** tahmini çağrı sayısı, model ve havuz.
 3. **Model atama ve `inherit` yasağı:** Her paketin modelini açıkça yaz; boş kalırsa araç şefin pahalı modelini kopyalar (**`inherit` KESİNLİKLE YASAKTIR**). Paket, işi yapabilen en ucuz modele ve düşük düşünme seviyesine gider; güçlü model yalnız gerekçesi yazılmış zor mimari pakete verilir. Kullanıcı model belirttiyse ona uy.
-   - **Fiyatı o gün oku:** Bu dosyada fiyat yazmaz. Oturumda ilk işçiyi açmadan önce platform bölümündeki fiyat sayfasını bir kez oku. Seçilebilen her model için paketin tahmini girdi ve çıktı token'ını o günkü fiyatla çarp (fiyat istem uzunluğuna göre değişiyorsa pakete uyan kademeyle), işi yapabilenlerin en düşüğünü seç. Fiyatı ve okuma tarihini planda bir satırla göster. Sayfa açılmıyorsa hafızadan fiyat yazma, kullanıcıya sor.
+   - **Fiyatı o gün oku:** Bu dosyada fiyat yazmaz. Oturumda ilk işçiyi açmadan önce sağlayıcının resmî fiyat sayfasını bir kez oku. Seçilebilen her model için paketin tahmini girdi ve çıktı token'ını o günkü fiyatla çarp (fiyat istem uzunluğuna göre değişiyorsa pakete uyan kademeyle), işi yapabilenlerin en düşüğünü seç. Fiyatı ve okuma tarihini planda bir satırla göster. Sayfa açılmıyorsa hafızadan fiyat yazma, kullanıcıya sor.
 4. **İki modlu onay:**
    - Mimari değişiklik, yeni paket ekleme veya büyük kapsamlı işlerde **planı göster ve dur**; onay gelmeden alt oturum açma.
    - Kullanıcının doğrudan ve açıkça numaraladığı rutin düzeltme/senkron görevlerinde bekleme yapma; kurallara uygun paketleyip hemen yürüt.
@@ -126,7 +126,7 @@ Açık soru / risk: <varsa>
 - İkili dosyaları, arşivleri, kilit dosyalarını ve derlenmiş çıktıları okuma; proje klasöründe geçici dosya bırakma (`TEMP` kullan ve hemen sil).
 - Dosya içeriğini sohbete geri basma; `dosya:satır` veya kısa özet göster.
 - Komut çıktısını kırp: yalnız hata satırlarını ve son sayısal özeti göster.
-- **Bağlam sıkıştırma ve devir:** Bir paket bir oturumdur. Şef oturumunun doluluğu %60'ı geçince veya 10-15 işçi paketinden sonra bir kez `/compact` ya da en çok 15 satırlık devir notuyla temiz oturum öner.
+- **Bağlam sıkıştırma ve devir:** Bir paket bir oturumdur. Şef oturumunun doluluğu %60'ı geçince veya 10-15 işçi paketinden sonra bir kez bağlamı sıkıştırmayı ya da en çok 15 satırlık devir notuyla temiz oturum öner.
 
 ## 9. Aşama özeti ve kesin kurallar
 
@@ -168,46 +168,21 @@ Kesin kurallar:
 14. Bir çıktıda gizli değer veya proje klasöründe geçici dosya kaldı mı? (§7.4, §8)
 15. Onaysız commit, push, tasarım kaydı veya yeni paket var mı? (§4.4, §7.5)
 
-# Platformlar (gerektiğinde okunur)
+# Platform notu (gerektiğinde okunur)
 
-Yalnız çalıştığın aracın başlığını oku. Fiyat ve kota bilgisi çabuk eskir: tarihi geçmişse resmî kaynaktan doğrula (L1 3.8).
+Bu belge hiçbir aracı, modeli ya da fiyatı adıyla yazmaz; bunlar araca göre değişir ve çabuk eskir. Kullanıcının kendi platform notu varsa onu oku. Yoksa aşağıdakileri o gün aracın kendi araç tanımlarından, ayarlarından ve resmî belgesinden bul (L1 3.8); bulamadığını kullanıcıya sor, tahmin etme.
 
-## Antigravity (Kasım 2026)
-
-Kaynak: Antigravity araç şemaları, `swarm(action="models", all=true)` çıktısı ve Ayarlar ekranı, 24 Kasım 2026.
-
-- **Havuzlar:** İki havuz var, ikisinin de 5 saatlik ve haftalık limiti ayrı: (a) Gemini havuzu: Carbon, Argon, Neon, Hydrogen, 3.8 Flash ve bütün Orchestrator'lar; (b) Claude ve GPT havuzu: Opus/Sonnet 5.5 ve GPT-OSS 120B. Gemini modelleri arasında havuz arbitrajı yoktur; tasarruf ucuz modelden ve bağlam izolasyonundan gelir. Claude havuzu dolmuşsa Claude işçi seçme.
-- **Model listesi:** Argon ve 3.8 Flash menüde "Leaving Soon" etiketli, Carbon yeni. Flash-Lite listede yok. Kimlikler değişebilir (`gemini-pro-orchestrator` Carbon, `gemini-pro-orchestrator-argon`, `gemini-pro-orchestrator-neon`); bu listeden değil, o günkü çıktıdan oku.
-- **Kotayı oku:** Başlamadan `swarm(action="models", all=true)` çağır; `quota_remaining` ve `quota_resets` değerlerine göre §1.2'yi uygula. Kullanıcı aynı değerleri Ayarlar'da görür.
-- **Şef modeli:** Neon ya da `Orchestrator (Neon)`. Carbon ve Argon şef olmaz; yalnız gerçekten zor bir mimari pakette, gerekçesi yazılarak işçi olur (§4.3).
-- **Orkestratör ayarı:** Ayarlar > Orchestrator Settings'te planlayıcı (Orchestrator Model) ve yürütücü (Executor Model) ayrı seçilir; ikisi de Gemini havuzundan düşer. Yürütücü menüsünde yalnız Hydrogen ve Claude Sonnet 5.5 var (24 Kasım); yerleşik orkestratör kullanılacaksa yürütücü Hydrogen Medium olur. Daha ucuz bir işçi varken yerleşik orkestratörü kullanma: Neon'u şef seç, işçiyi `invoke_subagent` ya da `run_workflow` ile o günün en ucuz modeliyle aç (§1.3, §4.3). İşçide düşünme seviyesi seçilebiliyorsa Medium kalır; Extra High ölçülmüş gerekçe olmadan seçilmez.
-- **Komutlar:** `~/.gemini/config/skills/<ad>/SKILL.md` global beceriler `/<ad>` komutu olur. Her beceri, öteki araçların kullandığı açılış notunu gösterir; açılış kopyalanmaz.
-- **Abonelik:** Antigravity oturumunu üçüncü taraf bir araçtan (OpenCode vb.) kullanmak `403 PERMISSION_DENIED` ile hesap askıya alma riski taşır; orada yalnız AI Studio / Vertex API anahtarı kullanılır.
-- **İşçi modeli:** `invoke_subagent` içinde `Model` ve `run_workflow` `agent()` içinde `model`: `"flash_lite"` | `"flash"` | `"pro"`; `swarm` içinde `model` (ör. `"gemini-3.8-flash-medium"`, `"gemini-4-hydrogen-medium"`). Yazılmazsa `inherit` olur. En ucuz işçi sabit değildir, §4.3'teki fiyat kuralıyla seçilir.
-- **Soğuk başlangıç:** Üç araçla açılan her işçi ayrı konuşmadır, ana oturumun geçmişini ve önbelleğini görmez; aracın sistem talimatı ve araç tanımları (yaklaşık 8.500-10.000 token) her işçide yeniden yüklenir. `swarm(action="add", fork="coordinator")` ana geçmişten dallanır ve pahalıdır.
-- **Swarm tahtası:** Brief'ler herkese açıktır; bekleyen işçi token harcamaz, yalnız @mention ile uyanıp tahtayı okur.
-- **Fiyat:** https://ai.google.dev/gemini-api/docs/pricing
-
-## Claude Code (Aralık 2026)
-
-Kaynak: https://code.claude.com/docs/en/sub-agents, https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code ve https://platform.claude.com/docs/en/models/overview, 26 Aralık 2026.
-
-Kural model adına değil role bağlıdır: "işi yapabilen en ucuz model". Tablodaki adlar yazıldığı günün örneğidir; güncel ad ve fiyat aşağıdaki fiyat sayfasından okunur (§4.3).
-
-| Rol | Model |
-|---|---|
-| En güçlü | Fable 5.2 (Pro limitine dahil değil, kullanım kredisi ister) |
-| Güçlü | Opus 5.6 |
-| Orta | Sonnet 5.6 |
-| Ucuz | Haiku 5.5 |
-
-- **Fiyat:** https://platform.claude.com/docs/en/about-claude/pricing
-- **Tek havuz:** Pro'da 5 saatlik ve haftalık limit bütün modellere ortaktır; alt ajanlar da aynı limitten düşer. Limitten yeme sırası Opus > Sonnet > Haiku'dur, oranı yayımlanmıyor.
-- **Kotayı oku:** Araç kalan kotayı ve bağlam doluluğunu gösteriyorsa (masaüstü uygulamasında oturum kullanım aracı) oku; göstermiyorsa kullanıcıya sor (Ayarlar > Kullanım).
-- **İşçi modeli:** Agent aracında `model`: `haiku` | `sonnet` | `opus`. Bu takma adlar zamanla yeni sürüme geçer; sürüm sabitlemek için tam model adı yazılır. Yazılmazsa şefin modeli kullanılabilir. Her alt ajan kendi bağlamında soğuk başlar; fork bütün geçmişi devralır ve pahalıdır. Yazma paketlerinde worktree kullan.
-- **Explore tuzağı:** Yerleşik Explore alt ajanı abonelikte Opus ile çalışır. Ucuz keşif için `~/.claude/agents/Explore.md` dosyasında `model: haiku` tanımla.
-- **Üst talimat:** Claude Code, kullanıcı açıkça istemedikçe alt ajan açmamayı söyler (L1 3.9). §4.4'te onaylanan plan bu isteği verir; plansız alt ajan açma.
-- Düz Claude Desktop sohbeti alt ajan açamaz; orada şef yalnız plan yapar.
+- **Havuzlar:** Kaç ayrı kota havuzu var, hangi model hangisinden düşüyor, limitler ne zaman yenileniyor? Aynı havuzdaki modeller arasında havuz arbitrajı yoktur; tasarruf ucuz modelden ve bağlam izolasyonundan gelir.
+- **Kalan kota:** Araç gösteriyorsa başlamadan oku ve §1.2'yi uygula; göstermiyorsa kullanıcıya sor.
+- **Model listesi:** Modelleri rollerine ayır: en güçlü, güçlü, orta, ucuz. Kural ada değil role bağlıdır.
+- **Şef modeli:** "Güçlü" roldeki model şef olur. En güçlü ve en pahalı model şef olmaz; yalnız gerçekten zor bir mimari pakette, gerekçesi yazılarak işçi olur (§4.3).
+- **İşçi modeli:** Alt oturum aracında model hangi alana, hangi adla yazılıyor, boş kalırsa ne oluyor? Takma adın hangi modele gittiği belli değilse tam adı yaz.
+- **Hazır alt ajanlar:** Aracın yerleşik alt ajanı hangi modelle çalışıyor? Pahalıysa keşif için ucuz modelli bir alt ajan tanımla.
+- **Yerleşik orkestratör:** Yalnız yürütücüsü o günün en ucuz uygun modeli olabiliyorsa kullan; değilse şefi ve işçiyi ayrı seç.
+- **Soğuk başlangıç:** Yeni işçi ana geçmişi görmez, aracın sistem talimatını yeniden yükler. Ana geçmişten dallanan (fork) işçi bütün geçmişi taşır ve pahalıdır.
+- **Üst talimat:** Araç, kullanıcı istemeden alt oturum açmamayı ya da model seçmemeyi söylüyorsa §4.4'te onaylanan plan bu isteği verir; plansız alt oturum açma.
+- **Abonelik:** Bir aracın oturumunu başka bir araçta kullanmak sağlayıcının koşullarına aykırı olabilir ve hesabı kapattırabilir; önce koşulu oku.
+- **Fiyat:** Sağlayıcının resmî fiyat sayfası (§4.3).
 
 # Kaynakça
 Metin içi atıflar APA 7'ye göredir; kaynak gösterilmeyen kurallar bu yönergenin kendi kararlarıdır. Tam künyeler ve her kaynaktan alınan fikirler deponun README dosyasındadır: https://github.com/ozthealem/Ethical-AI-Constitution#references

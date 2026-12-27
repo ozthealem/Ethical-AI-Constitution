@@ -1,4 +1,10 @@
 All notable changes to this project will be documented in this file.
+## [5.0.1] - 2026-12-27
+### Changed
+- L3 Leading: tool and model names are gone; a platform note says what to look up in any tool.
+- L3 Coding and README: examples no longer name an AI tool or its commands.
+- Turkish README: project note names match L3 Documenting (`_Yapilacaklar`, `_Teknik`, `_Surum_Notlari`).
+
 ## [5.0.0] - 2026-12-27
 ### Added
 - L1 5.13 A Better Way First: the AI names a clearly better method once, before starting.
@@ -12,7 +18,7 @@ All notable changes to this project will be documented in this file.
 - Project notes: `_L5.0`-`_L5.5` are now `_P0_`-`_P5_`; a small project uses one `_P_<Project>.md`.
 - Chief bell: asks when the remaining work can be split and splitting saves tokens.
 - L3 Leading: workers get a short brief, few tools and the cheapest model that can do the work.
-- L3 Leading: the Claude Code section names roles, with example models in one table.
+- L3 Leading: the platform section names roles, with example models in one table.
 - L3 Leading: no prices in the file; the chief reads that day's prices and computes the cheapest model that can do the work.
 - L3 Coding: a request with two meanings is asked about only when the choice cannot be undone.
 - L3 Coding: the context question also comes when the context passes 60% full.

@@ -22,7 +22,7 @@ The **Ethical AI Constitution** defines the non-negotiable principles (L1) that 
 ## How to Use
 - Level 1 user (only has a single-session conversation in a chat box): giving the AI the L1 layer file is enough.
 - Level 2 user (wants answers that fit their own personal context rather than a neutral AI experience): giving the AI the L1 layer plus their own filled-in L2 template is enough.
-- Level 3 user and above (manages projects with a folder-based tool such as Antigravity, Claude Code, Codex, Cursor, GitHub Copilot or OpenCode): giving the AI the repository link and pasting the [setup text](#let-your-ai-do-the-setup) is enough. The AI adapts the system to them and reads only the files it needs in each session.
+- Level 3 user and above (manages projects with any folder-based AI tool): giving the AI the repository link and pasting the [setup text](#let-your-ai-do-the-setup) is enough. The AI adapts the system to them and reads only the files it needs in each session.
 
 ## Limits
 - **Compliance is not guaranteed.** This is a set of instructions, not a technical lock. The AI can miss a rule, and the longer the text and the session get, the more likely that becomes [[7]](#references)[[8]](#references).
@@ -176,7 +176,7 @@ This framework emerged from a PhD research environment and private studio workfl
 
 ## Citation
 If you use this framework in your research, studio, or projects, please cite it using the information in the `CITATION.cff` file or as follows:
-- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 5.0.0)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
+- Altunoglu, O. S. (2026). _Ethical AI Constitution: A Framework for Human Sovereignty (Version 5.0.1)_. [Computer software]. https://doi.org/10.5281/zenodo.18685627
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18685627.svg)](https://doi.org/10.5281/zenodo.18685627)
 
@@ -202,7 +202,7 @@ Moved out of the L3 guideline files to keep context load minimal; each entry not
 Acton, M. (2014, September). *Data-oriented design and C++* [Conference presentation]. CppCon 2014, Bellevue, WA, United States.
 - Taken (Kanso Coding): in code that runs every frame, think about the data first (§8).
 
-Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 5.0.0). Zenodo. https://doi.org/10.5281/zenodo.18685627
+Altunoglu, O. S. (2026). *Ethical AI Constitution: A Framework for Human Sovereignty* (Version 5.0.1). Zenodo. https://doi.org/10.5281/zenodo.18685627
 - Role (Kanso Coding, Meticulous Documenting, The Chief): the L1 layer (§0).
 
 Anthropic. (2025, June). *How we built our multi-agent research system* [Engineering blog]. https://www.anthropic.com/engineering/multi-agent-research-system

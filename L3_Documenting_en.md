@@ -1,5 +1,5 @@
 ---
-version: "5.0.0"
+version: "5.0.1"
 date: 2026-12-27
 lang: en
 license: CC-BY-4.0 (Altunoglu, 2026)
